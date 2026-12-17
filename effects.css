@@ -1,0 +1,45 @@
+/* The stage uses two logical pixels per VFX pixel. */
+#combatFx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated}
+#moves,#played,#gear,.hud,#tip{z-index:2}
+.hud{position:absolute;inset:0;pointer-events:none}
+#preview{z-index:5}
+#burst{top:35%;font-size:34px;text-shadow:0 4px #241333,3px 0 #241333,-3px 0 #241333,0 -3px #241333,0 0 18px #ffb730}
+.fxNumber{position:absolute;pointer-events:none;z-index:4;color:#fff6db;line-height:1;padding:3px 9px;
+ font-size:46px;transform:translateX(-50%);white-space:nowrap;
+ text-shadow:3px 3px #21162c,-3px -3px #21162c,-3px 3px #21162c,3px -3px #21162c,0 6px var(--tone),0 0 20px var(--tone)}
+.fxNumber.critical{font-size:56px;color:#fff19f}
+button.spentFx{position:absolute;z-index:6;pointer-events:none;transform-origin:center;filter:drop-shadow(0 0 14px var(--metal))}
+.reward .grid .fxSlot{position:relative;isolation:isolate;perspective:840px}
+.fxSlot:before{content:'';position:absolute;inset:-33px -21px 27px;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse,var(--shine) 0%,transparent 69%);opacity:0}
+.reward .grid .fxSlot .card{animation:flipFoil 470ms var(--delay) cubic-bezier(.17,.79,.32,1) backwards;transform-origin:center}
+.reward .grid .fxSlot.steady .card{animation:none}
+.fxSlot.showTier2:before,.fxSlot.showTier3:before{animation:rarityAura 1.1s calc(var(--delay) + 190ms) both}
+.fxSlot.showTier3:before{background:repeating-conic-gradient(from 12deg,#ffc757a8 0deg,transparent 9deg,transparent 17deg),radial-gradient(#ffb843,transparent 70%);mask-image:radial-gradient(ellipse,#000 24%,transparent 72%);inset:-56px -52px -5px}
+.fxFoil{position:absolute;inset:3px;pointer-events:none;clip-path:var(--cut);z-index:3;opacity:0;mix-blend-mode:screen;
+ background:linear-gradient(112deg,transparent 37%,var(--shine) 45%,white 49%,transparent 51%,#fff7dc 55%,transparent 62%) 120% center /310% 100%;
+ animation:foilPass .56s calc(var(--delay) + 185ms) both}
+.showTier3 .fxFoil{animation-duration:.87s}
+.fxDust{position:absolute;pointer-events:none;z-index:4;left:48%;top:41%;width:13px;height:13px;opacity:0;background:currentColor;
+ clip-path:polygon(38% 0,62% 0,62% 35%,100% 35%,100% 65%,62% 65%,62% 100%,38% 100%,38% 65%,0 65%,0 35%,38% 35%)}
+.fxDust:nth-child(2n){width:6px;height:6px;clip-path:none}
+#decode .fxDust{top:17%}
+@keyframes foilPass{0%{opacity:0;background-position:120% center}20%{opacity:.65}100%{opacity:0;background-position:-15% center}}
+@keyframes rarityAura{0%{opacity:0;scale:.7}25%{opacity:1;scale:1.15}100%{opacity:.36;scale:1}}
+@keyframes flipFoil{
+ 0%{opacity:0;transform:translateX(var(--slot)) translateY(18px) rotateY(-88deg) scale(.7);filter:brightness(2)}
+ 42%{opacity:1;transform:translateY(-18px) rotateY(-76deg) scale(1.04);filter:brightness(2)}
+ 76%{transform:translateY(-7px) rotateY(6deg) scale(1.025);filter:brightness(1.25)}
+ 100%{transform:none;filter:none}
+}
+@keyframes resultIn{from{opacity:0}to{opacity:1}}
+#modal.fxResult,#modal.fxResult::backdrop{animation:resultIn .17s .56s backwards}
+#modal.fxResult{pointer-events:none}
+@media(prefers-reduced-motion:reduce){
+ .fxSlot:before,.fxFoil,.fxResult,.fxResult::backdrop,.fxSlot .card{animation:none!important}
+}
+body.lowMotion .fxResult,body.lowMotion .fxResult::backdrop,body.lowMotion .fxFoil{animation:none!important}
+
+
+#arena{background:#100d25}
+@media(prefers-reduced-motion:reduce){#rain{display:none}}
