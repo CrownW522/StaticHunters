@@ -1,0 +1,36 @@
+#pressure{position:absolute;z-index:3;top:84px;right:459px;width:222px;color:#e9efff;font-size:16px;background:#141129ed;padding:7px 12px;clip-path:var(--cut);border-top:2px solid var(--rank);text-align:left}
+#pressure b,#pressure span{color:var(--rank)}
+#pressure span{float:right}
+#pressure i{display:block;height:6px;margin:4px 0;background:linear-gradient(90deg,var(--rank) var(--fill),#43405b var(--fill))}
+#pressure div:last-child{color:#ffdb8c;text-align:center}
+#pressure[data-danger=yes] div:last-child{color:#ff9f92}
+#moves>div.heavy{padding-inline:7px;color:#ffdb8c;background:#8f2b45;box-shadow:inset 0 -3px #ff7549}
+#arena.finishing #pressure{visibility:hidden}
+
+.lootReport{display:flex;align-items:center;justify-content:center;gap:2em;padding:.7vh 1vw;margin:.8vh auto;color:#d6e5ff;font-size:clamp(14px,1.9vh,23px);background:linear-gradient(90deg,transparent,#191633 15%,#191633 85%,transparent)}
+.lootReport strong,.lootReport b,.lootTag b{color:var(--tone)}
+.lootReport strong{letter-spacing:.1em;text-shadow:0 0 10px color-mix(in srgb,var(--tone) 50%,transparent)}
+.lootNote{font-size:clamp(13px,1.75vh,20px);color:#cccee7;margin-top:1vh}
+.lootTag{position:absolute;top:-43px;white-space:nowrap;width:100%;font-size:clamp(13px,1.6vh,17px);color:#f4efdf;line-height:1.25;animation:tagIntro .2s var(--delay,0s) backwards}
+.rewardSlot .lootTag{color:var(--tone)}
+.burstBadge{position:absolute;inset:auto 0 4px;padding:1px;color:#161429;background:var(--rank);text-align:center}
+@keyframes tagIntro{from{opacity:0;translate:0 4px}}
+#modal.reward .grid.reveal:not(:has(.wrapper)){padding-top:max(49px,5.6vh)}
+.reward .pin{margin-top:10px}
+@media(max-height:740px){.reward .grid.reveal:not(:has(.wrapper)){padding-bottom:6px}.reward .lootReport{margin:.4vh auto}.reward .pin{margin-top:6px}.reward #actions{margin-top:5px}.reward #actions button{margin-block:2px}.lootNote{margin-top:4px}}
+@media(prefers-reduced-motion:reduce){.lootTag{animation:none}}
+
+
+#streak{justify-items:center}
+#streak strong{font-size:30px}
+#cityMap .deckRow .handOdds{display:block;margin-top:4px;color:#8ee7df;font-size:.88em;letter-spacing:0}
+#decode[data-floor="2"]{--trim:#dfa5ff;filter:drop-shadow(0 0 13px #bb60f8a1)}
+#decode[data-floor="3"]{--trim:#ffde8d;filter:drop-shadow(0 0 18px #ffb343b5)}
+#decode[data-floor="3"] .foil:after{animation-duration:2.2s}
+#decode[data-floor="3"]:is(:hover,:focus-visible){filter:drop-shadow(0 0 20px #ffc056) brightness(1.12)}
+#modal.reward .rewardSlot .card{filter:drop-shadow(0 0 8px var(--shine))}
+#modal.reward .fxSlot .card:not(.loot):hover{transform:translateY(-4px);filter:brightness(1.1)}
+@media(max-height:660px){#modal.reward{padding-block:8px}#modal.reward h2{margin:4px 0}}
+
+#modal.reward .crewNotice{bottom:27px;left:18px;font-size:15px}
+

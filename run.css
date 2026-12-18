@@ -13,9 +13,7 @@ button.primary:hover,#end:hover{background:var(--gold);border-color:#fff1bf;colo
 small,.mono{color:var(--mint);letter-spacing:1px;font-size:14px}
 .danger{color:#ff829f;border-color:#e04172}
 .line,.mapTop,header,footer{display:flex;align-items:center;justify-content:space-between}
-.logo{display:block;background:url(pixel/logo.png) center/contain no-repeat;font-size:0;aspect-ratio:146/33}
 header{height:7vh;padding:0 2.5vw;background:#10102c;border-bottom:3px solid #54498d}
-header .logo{height:90%}
 header button,.line button{font-size:15px;padding:5px 12px}
 #money,.grid strong,#route{color:var(--gold)}
 #route{font-size:clamp(15px,1.25vw,24px);letter-spacing:1px}

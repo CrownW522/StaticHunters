@@ -1,0 +1,74 @@
+/* Rainport navigation console */
+#cityMap .mapTop{--railH:clamp(58px,8.4vh,98px);gap:1.6vw}
+#cityMap .mapTop>div:first-child{white-space:nowrap}
+#cityMap .mapTop h1{font-size:clamp(21px,3.1vh,40px);letter-spacing:.13em;margin:.12em 0 0}
+#cityMap .mapTop>div:first-child small{color:#a8a4cb;font-size:clamp(11px,1.38vh,18px);letter-spacing:.1em}
+#mapStats{
+ --tint:#70f5f6;--steel:linear-gradient(115deg,#67849b,#47435f 31%,#756580 63%,#575677);
+ display:grid;grid-template-columns:1.32fr 2fr .97fr 1.13fr 1.22fr;flex:1;
+ height:var(--railH);gap:2px;align-items:stretch;position:relative;
+ color:#fff6e3;background:var(--steel);padding:2px;clip-path:polygon(0 13px,13px 0,100% 0,100% calc(100% - 13px),calc(100% - 13px) 100%,0 100%);
+ font-size:clamp(15px,min(1.45vw,2.4vh),30px)
+}
+#mapStats[data-hero="1"]{--tint:#ff93c6}
+#mapStats>div{
+ display:flex;align-items:center;justify-content:center;gap:.65em;min-width:0;
+ background:linear-gradient(115deg,#282a47,#17192f);box-shadow:inset 0 2px #ffffff12,inset 0 -4px #0c0e23
+}
+#mapStats .pilotID{justify-content:flex-start;padding-left:.45em;background:linear-gradient(100deg,#121329,#272844);clip-path:polygon(0 12px,12px 0,100% 0,100% 100%,0 100%)}
+#mapStats .pilotID i{
+ width:calc(var(--railH) - 14px);height:calc(var(--railH) - 14px);flex:none;
+ background:url(pixel/rainport/cast.png) 12% 25%/475% auto no-repeat,linear-gradient(125deg,#296281,#1b1932);
+ clip-path:var(--cut);box-shadow:inset 0 -3px var(--tint);image-rendering:pixelated
+}
+#mapStats[data-hero="1"] .pilotID i{background-position:51% 24%;background-color:#6b2a59}
+#mapStats small,#mapStats strong{display:block;white-space:nowrap;line-height:1.27}
+#mapStats strong{font-size:1.14em;text-shadow:0 2px #050517}
+#mapStats small{color:#b7bfdf;font-size:max(12px,.72em);letter-spacing:.07em}
+#mapStats .pilotID strong{color:var(--tint)}
+#mapStats .routeHP{flex-direction:column;align-items:stretch;gap:.24em;padding:0 1.1vw;color:#ffd8dd}
+#mapStats .routeHP>div:first-child{display:flex;align-items:center;gap:.4em;font-size:.9em}
+#mapStats .routeHP strong{margin-left:auto;color:#fff5e3}
+#mapStats .routeHP em{color:#b4afc6;font-size:.84em}
+#mapStats svg{flex:none;width:1.6em;height:1.6em;filter:drop-shadow(0 2px #0c0b22)}
+#mapStats .routeHP svg{color:#ff6285;width:1.25em;height:1.25em}
+.lifeCells{height:max(10px,.74em);box-shadow:0 1px #55526e;background:#0c0e20;border:2px solid #0c0e20;position:relative;transform:skew(-12deg)}
+.lifeCells i{display:block;height:100%;background:linear-gradient(#ffb4b7 30%,#fb5977 30% 74%,#b73456 74%)}
+.lifeCells:after{position:absolute;content:'';inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),#131328 calc(10% - 2px) 10%)}
+#mapStats .dangerHP{background:linear-gradient(110deg,#611e3d,#361f32);box-shadow:inset 0 -3px #ef5364}
+#mapStats .dangerHP strong{color:#ffb0ac}
+.cycleDial svg{color:#72e8ed}.wallet svg{color:#ffca5c}.points svg{color:#c5a1ff}
+#mapStats .points{clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
+#cityMap .routePause{display:flex;gap:.55em;align-items:center;margin:0;font-size:clamp(14px,1.82vh,28px);height:calc(var(--railH) - 10px);padding-inline:1vw;background:#26243d;border-color:#777298}
+.routePause svg{width:1.35em;height:1.35em;color:#ffda96}
+.riskTag{display:inline-block;color:#8ef0ea;padding:2px 10px;margin-left:12px;background:#213947;border-left:3px solid;letter-spacing:.05em;font-size:.9em}
+.riskHigh{color:#ffa097;background:#552138}
+#graph [data-stop=red].next{color:#ff998c}
+#graph [data-stop=red].next i{border-color:#ff927c;box-shadow:0 0 20px #fa554277}
+@media(max-width:1150px){
+ #cityMap .mapTop{gap:1vw;--railH:55px}
+ #mapStats>div{gap:.38em}
+ #mapStats svg{width:1.28em;height:1.28em}
+ #mapStats strong{font-size:1em}
+ #mapStats .pilotID{padding-left:3px}
+ #cityMap .mapTop>div:first-child small{font-size:10px;letter-spacing:.03em}
+ #cityMap .mapTop h1{letter-spacing:.06em}
+ #cityMap .routePause{padding-inline:8px}
+}
+
+#moves{top:122px;right:39px;display:grid;justify-items:end;gap:3px;justify-content:end}
+#moves .attackPlan{display:flex;align-items:center;gap:7px;min-height:37px;padding:6px 13px;background:#27192feb;color:#ffd8c9;box-shadow:inset -4px 0 #f9876f}
+#moves .attackPlan svg{margin:0;width:21px;color:#ff8d7f}
+#moves .attackPlan svg:last-of-type{color:#74eeef}
+#moves .attackPlan i{font-style:normal;color:#c0aabe}
+#moves .attackPlan b{color:#ff9c88}
+#moves small{background:#19162ce6;color:#dfd7ec;font-size:16px;letter-spacing:0;padding:2px 10px;clip-path:var(--cut)}
+#moves.guarded .attackPlan{background:#0e2b38ed;box-shadow:inset -4px 0 #78f6d5}
+#moves.guarded b{color:#78f6d5}
+#moves.fatal .attackPlan{background:#871b43}
+#moves.fatal b{color:#fff3ac}
+#armorReadout{top:194px;font-size:16px;padding-block:4px}
+#end.lethal:after{background:#bf3456;box-shadow:inset -5px -6px #82163b,inset 4px 4px #f57580}
+#end.lethal,#end.lethal small{color:#ffedcf}
+#end.lethal:hover:after{background:#ac1232}
+

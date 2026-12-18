@@ -1,0 +1,29 @@
+#deckTools{display:flex;gap:.5vw;margin-left:auto;white-space:nowrap}
+#cityMap[data-view=cards] .mapInfo{display:flex;align-items:center;gap:.8vw}
+#cityMap[data-view=cards] .mapInfo>span{flex:1}
+#cityMap[data-view=cards] .mapInfo button{white-space:nowrap;font-size:clamp(13px,1.6vh,19px);padding:.9vh 1.2vw;margin:0}
+#deckTools button{color:#89f8ff;background:linear-gradient(110deg,#2e4764,#191e38);border:1px solid #7994b5;box-shadow:inset 0 -3px #131328}
+#deckTools button:last-child{color:#ffda79;border-color:#a68959;background:linear-gradient(120deg,#463451,#271e38)}
+#deckTools button:hover{filter:brightness(1.36)}
+.starRank,.starForge span{color:#ffcf5d;white-space:nowrap}
+#cityMap .deckRow:disabled{opacity:.8}
+.card b[data-star]:after{content:"★" attr(data-star);float:right;font-size:14px;color:#ffde82;background:#271a35;padding:3px 4px;border-radius:2px;letter-spacing:0}
+.card b[data-star="1"]:after{color:#ddd8e8}
+#systemBox.system:is(.blueprintMenu,.starForge){width:min(94vw,1030px);max-width:none;max-height:94vh;overflow:auto;scrollbar-color:#786896 #181428}
+#systemBox.system.starForge{width:min(94vw,800px)}
+:is(.blueprintMenu,.starForge) #menuItems section{display:flex;align-items:center;gap:1vw;background:linear-gradient(110deg,#272646,#15132a);border-left:4px solid #68d9e1;padding:.85vh 1vw;font-size:clamp(13px,1.65vh,19px)}
+:is(.blueprintMenu,.starForge) #menuItems section>div:not(.illustration){flex:1;min-width:0;line-height:1.55}
+:is(.blueprintMenu,.starForge) #menuItems section button{margin:0;padding:.9vh 1.2vw;font-size:inherit;white-space:nowrap}
+.blueprintMenu #menuItems section label{margin:0;padding:0;background:none;border:0;color:#8cffff;font:700 16px monospace}
+.blueprintMenu input{max-width:16vw;width:11em;border:1px solid #5c5d83;background:#13152a;color:#fff4de;font:16px Pixel;padding:8px}
+.blueprintMenu section em{display:block;color:#ffae98;font-style:normal}
+.starForge #menuItems section{border-color:#bc854b}
+.starForge .illustration{width:auto;flex:none;height:clamp(52px,8vh,98px);aspect-ratio:1;clip-path:var(--cut)}
+.starForge #menuItems>b{color:#8affe2;line-height:1.55;padding:6px;background:#143841}
+.starForge section div>div:last-child{color:var(--mint)}
+@media(max-height:700px){#cityMap[data-view=cards] .columns>div{height:53vh}.blueprintMenu input{font-size:14px}}
+
+
+#cityMap .deckRow .illustration{position:relative}
+#cityMap .starRank{position:absolute;bottom:0;right:2px;font-size:14px;background:#151125ee;padding:3px 5px}
+@media(max-height:680px){#modal.reward .grid.reveal:not(:has(.wrapper)){padding-top:43px}#modal.reward .lootReport{padding-block:2px}#modal.reward .lootNote{margin:1px auto}#modal.reward #actions{margin-top:3px}#modal.reward #actions button{padding-block:6px}}

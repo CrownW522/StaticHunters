@@ -43,6 +43,20 @@ function presentPack(grid,title,count,decode){
 // Each sheet has three columns and two rows. The card IDs stay stable for saves.
 const sheetIndex=[0,6,1,7,4,3,8,2,5,9,10,11]
 function illustrate(el,n){
+ if(n>=30){
+  const k=n-30
+  el.style.backgroundImage='url(pixel/sequence/schools.png)'
+  el.style.backgroundSize='400% auto'
+  el.style.backgroundPosition=(k%4*100/3)+'% '+[6,50,94][Math.floor(k/4)]+'%'
+  return
+ }
+ if(n>=12){
+  const k=n%6
+  el.style.backgroundSize='300% auto'
+  el.style.backgroundImage='url(pixel/sequence/'+(n<18?'tide':n<24?'crew':'flurry')+'.png)'
+  el.style.backgroundPosition=(k%3*50)+'% '+(k<3?18:82)+'%'
+  return
+ }
  const i=sheetIndex[n]
  el.style.backgroundImage='url(pixel/rainport/'+(i<6?'cards':'extra')+'.png)'
  el.style.backgroundPosition=(i%3*50)+'% '+(i%6<3?16:84)+'%'
@@ -61,6 +75,7 @@ function resize(){rain.width=480;rain.height=188}
 new ResizeObserver(resize).observe(rain)
 function weather(t){
  if(!prefs.rain||effects.reduced()||phase==="home"){requestAnimationFrame(weather);return}
+ t=effects.now()
  const w=rain.width,h=rain.height
  ctx.clearRect(0,0,w,h)
  ctx.beginPath();ctx.strokeStyle='#dbf6ff4a';ctx.lineWidth=.7

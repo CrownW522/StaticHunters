@@ -1,0 +1,60 @@
+/* The workshop shares the cut corners and polarized glass of the map. */
+#cityMap nav button{padding-inline:1.05vw}
+#cityMap nav button.unclaimed,#travel .claimBtn{color:#ffdc87;background:linear-gradient(#61422e,#332338);box-shadow:inset 0 -3px #e69954}
+#cityMap .deckRow em{color:var(--mint)}
+#benchTabs{display:flex;gap:12px;align-items:center;margin:0 0 1.6vh}
+#benchTabs:after{content:'';height:10px;flex:1;background:var(--rail) right/6vw 100% no-repeat,var(--steel)}
+#benchTabs button{margin:0;padding:.8vh 1.5vw;border:1px solid #625877;color:#d2c9e1;box-shadow:none;font-size:clamp(14px,1.2vw,22px)}
+#benchTabs .lit{background:#ffe096;color:#201831;border-color:#fff3d4}
+#workSlots,#relicRack{height:58vh;overflow:auto;font-size:clamp(14px,1.13vw,22px);scrollbar-color:#756887 #15122b}
+#relicPick,#relicBag{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25vw}
+#relicRack>h3{margin:2.2vh 0 1.5vh;font-size:1.1em;color:#ffcd78}
+#relicRack .relicCard{margin:0;padding:1.5vh 1vw;display:grid;gap:.5em;font-size:inherit;text-align:center;border:none}
+#relicPick .relicCard{grid-template-rows:15vh auto auto}
+.relicArt{display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;clip-path:var(--cut);
+ background:radial-gradient(ellipse at center,color-mix(in srgb,var(--tier) 24%,transparent),transparent 75%),repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 4px),#100f26}
+.relicArt:before,.relicArt:after{content:'';position:absolute;width:10vh;height:10vh;border:2px solid var(--tier);opacity:.4;transform:rotate(45deg);z-index:-1}
+.relicArt:after{width:13vh;height:13vh;opacity:.16}
+.artifactIcon{color:var(--hue);height:10vh;width:10vh;display:block;filter:drop-shadow(0 0 9px color-mix(in srgb,var(--hue) 45%,transparent))}
+#relicRack small,#forks small,.planInfo small{font-size:.8em;letter-spacing:.12em;color:var(--muted)}
+#relicRack h3,#forks h3{color:var(--tier);font-size:1.38em;margin:.35em 0}
+#relicRack p,#forks p,.planInfo p{color:#e0ddf5;font-size:1em;margin:.4em 0;line-height:1.5}
+#relicRack .relicCard>b,#forks b{padding:.52em 1em;background:#111028;color:var(--tier);clip-path:var(--cut)}
+#relicPick button:hover b,#forks button:enabled:hover b{color:#151028;background:var(--tier)}
+#relicBag button:disabled{grid-template-columns:6vw 1fr;opacity:1;align-items:center;text-align:left}
+#relicBag small{display:none}
+#relicBag .relicArt{height:6vw}
+#relicBag .artifactIcon{width:4vw;height:4vw}
+#relicBag h3{font-size:1.1em}
+#relicBag p{font-size:.91em}
+#workSlots{display:grid;grid-template-columns:37% 1fr;gap:1.4vw}
+#blueprints,#branchPanel{border:2px solid #5f5678;overflow:auto;background:#13132bcc;clip-path:var(--cut);padding:1vh .7vw;scrollbar-color:#766c93 #121129}
+#blueprints button{display:grid;grid-template-columns:20% 1fr auto auto;gap:.6em;align-items:center;width:100%;margin:0 0 .7vh;background:#26243d;border:1px solid #47435d;box-shadow:none;padding:.45em;text-align:left;font-size:1em}
+#blueprints .illustration{aspect-ratio:1.48;clip-path:var(--cut)}
+#blueprints span{color:var(--tier)}
+#blueprints small{font-size:.83em;color:#b4b1c9}
+#blueprints b{color:var(--mint);font-size:.88em}
+#blueprints button[aria-pressed=true]{border-color:var(--tier);background:linear-gradient(110deg,#3d3e5a,#20293e);box-shadow:inset -4px 0 var(--tier)}
+#branchPanel{display:grid;align-items:center;grid-template-columns:37% auto;gap:2vh 1.6vw;padding:2vh 1.5vw;grid-template-rows:42% 1fr}
+.planArt{height:100%;clip-path:var(--cut);max-height:17vw}
+.planInfo h2{font-size:1.7em;margin:.2em 0;color:var(--gold);text-shadow:none}
+.planInfo h2:before,.planInfo h2:after{content:none}
+#forks{display:grid;grid-column:1/-1;grid-template-columns:1fr 1fr;gap:1vw;align-self:stretch}
+#forks button{--tier:#71f7ef;margin:0;display:flex;flex-direction:column;align-items:stretch;background:linear-gradient(#24344a,#16132d);border:2px solid var(--tier);padding:1.6vh 1.1vw;font-size:1em}
+#forks button+button{--tier:#efafff;background:linear-gradient(#402749,#16132d)}
+#forks button.installed{opacity:1;box-shadow:inset 0 -6px var(--tier)}
+#forks b{margin-top:auto}
+@media(max-width:1100px){#cityMap nav button{padding-inline:.68vw}#workSlots{grid-template-columns:39% 1fr}#blueprints button{font-size:13px}#relicRack .relicCard{font-size:14px}}
+#foeRule{position:absolute;z-index:2;bottom:18px;right:34px;background:#171329f2;border-right:4px solid currentColor;padding:7px 15px;clip-path:var(--cut);font-size:17px;text-align:right;color:#e2dbff;pointer-events:none}
+#foeRule b{margin-right:12px;color:inherit}
+#foeRule span{color:#f1ebff}
+#foeRule.warn{color:#ff9a78}
+#foeRule.safe{color:var(--mint)}
+#trinkets{position:absolute;left:38px;bottom:17px;display:flex;gap:5px;z-index:3}
+#trinkets i{display:block;padding:6px;clip-path:var(--cut);background:#16132df5}
+#trinkets .artifactIcon{height:32px;width:32px;margin:0}
+#arena.finishing :is(#foeRule,#trinkets){visibility:hidden}
+.modBadge{position:absolute;right:0;top:0;background:#15132fef;color:#87fff1;padding:3px 6px;font-size:14px}
+
+
+#trinkets span{align-self:center;color:var(--gold);padding:7px 12px;font-size:17px;background:#16132df5;clip-path:var(--cut)}

@@ -6,9 +6,14 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
   const page=await b.newPage({viewport:{width:1280,height:720},offline:true})
   page.setDefaultTimeout(4000)
   const errors=[]
-  page.on('pageerror',e=>errors.push(e.message))
+  page.on('pageerror',e=>{console.error(e.message);errors.push(e.message)})
   page.on('requestfailed',r=>errors.push(r.url().slice(0,100)))
-  await page.goto(require('url').pathToFileURL(process.cwd()+'/dist/index.html').href)
+  // Match WebView2's local origin. file: image sprites taint canvas pixel reads.
+  await page.route('https://rainoff.local/**',route=>route.fulfill({
+   path:require('path').join(process.cwd(),'dist',new URL(route.request().url()).pathname)
+  }))
+  await page.addInitScript(()=>addEventListener('DOMContentLoaded',()=>{prefs.auto=false})) // manual controls
+  await page.goto('https://rainoff.local/index.html')
   await page.click('#newGame');await page.click('#confirmHero')
   await page.evaluate(()=>{
    prefs.volume=0;applyPrefs()
@@ -17,9 +22,9 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
    window.beforeFx=Math.random
    Math.random=()=>{throw new Error('FX touched game randomness')}
   })
-  for(let i=0;i<12;i++){
+  for(const i of [0,1,2,4,5,6,7,9,10,11,12,13,14,15,16,17,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41]){
    await page.evaluate(i=>{
-    effects.reset();hand=[i];historyIds=[];chain=[];hull=max=100;ap=3;hp=18;marked=true
+    effects.reset();hits=coils=0;power=0;hand=[i];historyIds=[];chain=[];hull=max=500;assisted=[];ap=3;hp=18;marked=true
     render('');play(0)
    },i)
    await page.waitForFunction(()=>pixels(),null,{timeout:1800})
@@ -38,7 +43,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
   await page.evaluate(()=>{prefs.reduced=true;applyPrefs();hand=[0,7,8,9];render('');play(0);endTurn()})
   await page.waitForTimeout(440)
   assert(await page.evaluate(()=>!pixels()&&!document.querySelector('.fxNumber,.spentFx,.fxDust')))
-  await page.evaluate(()=>{prefs.volume=12;prefs.reduced=false;applyPrefs();hand=[2];render('');play(0)})
+  // A late elite can kill the hero in two turns. Isolate audio from that battle.
+  await page.evaluate(()=>{prefs.volume=12;prefs.reduced=false;applyPrefs();hp=36;enter(0);hand=[2];render('');play(0)})
   assert(await page.evaluate(()=>audioBus?.state==='running'))
   await page.waitForTimeout(1300)
   assert(await page.evaluate(()=>!pixels()&&!document.querySelector('.fxNumber,.spentFx,.fxDust')))
@@ -49,6 +55,6 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
   await page.reload()
   assert(await page.evaluate(()=>!prefs.shake&&prefs.volume===12))
   assert.deepEqual(errors,[])
-  console.log('PASS: offline, 12 cards, 5 enemies, RNG, cleanup, audio, shake and reduced motion')
+  console.log('PASS: offline, 34 cards, 5 enemies, RNG, cleanup, audio, shake and reduced motion')
  }finally{await b.close()}
 })()

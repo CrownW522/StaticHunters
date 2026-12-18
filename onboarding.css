@@ -1,0 +1,35 @@
+/* The beacon takes the map legend's place, leaving the route clickable. */
+#startSchool #skipTraining{margin:0;padding:5px 12px;color:#91f1ed;font-size:.9em}
+#guideBar{display:flex;gap:1vw;margin:1.1vh 0;min-height:8.8vh;padding:.75vh 1.2vw;border-left:4px solid #ffbf60;box-shadow:inset 0 1px #797295,inset 0 -2px #594b70;background:linear-gradient(108deg,#3a2c48,#1a203b 58%,#1e2943);clip-path:var(--cut)}
+#guideBar>div:nth-child(2){flex:1}
+#guideBar b{font-size:clamp(15px,2.1vh,24px);letter-spacing:.08em}
+#guideBar p{margin:3px 0 0;color:#ececfe;line-height:1.38;font-size:clamp(13px,1.82vh,21px)}
+.signalBadge{display:grid;place-items:center;width:clamp(36px,5.8vh,74px);aspect-ratio:1;background:#141228;box-shadow:inset 0 0 0 2px #805b55;color:#ffcb70;clip-path:var(--cut)}
+.signalBadge svg{width:67%;height:67%}
+#guideBar button{margin:0;font-size:clamp(13px,1.9vh,21px)}
+#guideBar .lessonGo{color:#20182e;background:#ffcd77;border-color:#fff2c2;box-shadow:inset 0 -3px #cc8048}
+#guideBar .lessonDismiss{color:#cdd1ef;background:none;border:0;box-shadow:none;padding-inline:.5em}
+#guideBar .lessonDismiss:is(:focus-visible,:hover){color:white;background:#423d61}
+#cityMap nav .reviewLesson{margin-left:auto;color:#86e1ef}
+#cityMap nav .signalTarget,#cityMap #mapPage .signalTarget{box-shadow:inset 0 0 0 2px #ffce72,inset 0 -4px #ab5a43}
+#cityMap nav .signalTarget{color:#ffdc87;background:#493244}
+#cityMap:has(#guideBar) #graph{height:49vh;min-height:265px}
+#hand .card.signalTarget:not(:hover),#end.signalTarget{filter:drop-shadow(0 0 5px #ffcd6d) drop-shadow(0 0 2px #ffbd56)}
+#hand .card.signalTarget kbd{background:#ffda80;color:#21142a}
+@media(max-width:1100px){
+ #guideBar button{padding:7px 10px}
+ #cityMap nav .reviewLesson{padding-inline:.6em}
+ #startSchool #skipTraining{font-size:13px}
+}
+
+#menuItems.fieldGuide button:not(.primary){display:flex;align-items:center;gap:15px;text-align:left;margin:0;padding:1vh 1.1vw;font-size:clamp(14px,1.9vh,20px);box-shadow:none}
+.fieldGuide button>svg{width:1.6em;height:1.6em}
+.fieldGuide button>svg,.fieldGuide button>span{flex:none;color:#78e8ec}
+.fieldGuide button>span{margin-left:auto}
+.fieldGuide b{color:#ffda92}
+#menuItems.fieldGuide button p{color:#d9d9ed;font-size:.92em;line-height:1.45;margin:3px 0 0}
+#menuItems.fieldGuide>p{color:#ffda92;margin:.6vh 0;font-size:14px}
+#systemBox.system:has(.fieldGuide){padding:1.7vh 2vw;width:min(86vw,720px);max-width:none}
+#systemBox:has(.fieldGuide) h2{font-size:clamp(20px,3vh,32px);margin:.6vh}
+#hand .card.signalTarget kbd:after{content:'　推荐'}
+

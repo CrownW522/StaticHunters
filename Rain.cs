@@ -4,6 +4,8 @@ using System.Windows.Forms;
 using System.IO;
 using Microsoft.Web.WebView2.WinForms;
 using Microsoft.Web.WebView2.Core;
+[assembly: System.Reflection.AssemblyTitle("Static Hunters · 信标猎手")]
+[assembly: System.Reflection.AssemblyProduct("Static Hunters")]
 class Rain : Form {
  WebView2 view = new WebView2();
  FormWindowState previous;
@@ -12,7 +14,8 @@ class Rain : Form {
  Application.Run(new Rain());
  }
  Rain(){
- Text="Godsend";
+ Text="Static Hunters · 信标猎手";
+ Icon=System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath);
  BackColor=Color.FromArgb(8,9,24);
  ClientSize=new Size(1280,820);
  MinimumSize=new Size(960,690);

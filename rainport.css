@@ -127,16 +127,12 @@ dialog::backdrop{background:#09091dcc;backdrop-filter:blur(4px)}
 dialog h2{color:#fff1ce;text-shadow:2px 3px #733b55}
 dialog h2:before,dialog h2:after{content:' ◆ ';color:var(--gold);font-size:.66em}
 dialog .line{border-bottom:2px solid #635b76}
-dialog .primary,#titleActions .primary{color:var(--ink);background:#ffcb66;border:2px solid #fff1b0;box-shadow:inset -3px -5px #c37746,inset 2px 3px #ffeb98}
+dialog .primary{color:var(--ink);background:#ffcb66;border:2px solid #fff1b0;box-shadow:inset -3px -5px #c37746,inset 2px 3px #ffeb98}
 dialog button:not(.card,.wrapper,.stop,.identity){clip-path:var(--cut)}
 #cityMap .deckRow{border-left:5px solid var(--tier)}
 #cityMap .deckRow .illustration{clip-path:var(--cut)}
 #graph,#travel,.columns>div,#roster .identity{border-color:#736783;background-color:#25223a}
 #graph{background:linear-gradient(#21182a80,#14122bd4),var(--sky) center/cover}
-#systemBox.titleScreen{background:var(--sky) center 80%/cover}
-.titleScreen:before{background:linear-gradient(90deg,#090928e3,#1110348c 38%,transparent 64%),linear-gradient(transparent 80%,#1a142b88)}
-#titleActions button{border:3px solid #8e85a3;background:linear-gradient(#383449,#252336);box-shadow:inset 0 0 0 4px #141326,inset 0 -8px #544e6d}
-#titleActions button:after{content:'';position:absolute;inset:8px;background:radial-gradient(circle,#aba4b9 2px,#171328 3px 4px,transparent 5px) left center/10px 10px no-repeat,radial-gradient(circle,#aba4b9 2px,#171328 3px 4px,transparent 5px) right center/10px 10px no-repeat}
 #roster .identity .portrait{background:linear-gradient(#53395944,transparent),var(--sky) center bottom/cover}
 .identity .bio{background:#26243b;flex:1}
 #roster .identity[aria-pressed=true]{border-color:var(--tint)}
@@ -160,10 +156,6 @@ body[data-hero="1"] #ally, .identity[data-hero="1"] .sprite,.sprite.koi{backgrou
 #rival[data-enemy="4"]{background-position:right bottom;background-size:196% 181%;aspect-ratio:640/693}
 #rival.marked:after{bottom:auto;top:8%}
 #rival:not([data-enemy="0"]).marked:after{top:auto;bottom:0;left:96%}
-.titleScreen .zero{left:49%;bottom:10%}
-.titleScreen .koi{left:71%;bottom:11%;transform:none}
-.titleScreen .sprite{height:min(48vh,28vw)}
-.titleScreen .logo{image-rendering:pixelated}
 
 
 #arena[data-area="1"] #city{filter:hue-rotate(-16deg) brightness(.83)}

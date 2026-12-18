@@ -18,25 +18,63 @@ const actors=(()=>{
  function wake(){if(!frame)frame=requestAnimationFrame(draw)}
  function reset(){
   for(const a of [cast,enemy]){
-   a.action=null
+   a.action=a.reaction=null
+   a.canvas.style.translate=''
    a.node.classList.remove('rigged')
   }
   wake()
  }
  function act(incoming,kind,heavy=false){
   const a=incoming?enemy:cast
-  a.action={kind,heavy,start:performance.now()}
+  a.action={kind,heavy,start:effects.now()}
   wake()
  }
  function draw(time){
   frame=0
   const low=effects.reduced(),playing=phase==='play'
   if(!playing&&!cast.action&&!enemy.action)return
+  if(effects.active())return
   if(!low)wake()
   if(time-last<(cast.action||enemy.action?26:64)&&!low)return
   last=time
+  sync(effects.now(),low)
+ }
+ function sync(time,low=false){
   paint(cast,time,low)
   paint(enemy,time,low)
+ }
+ function recoil(s){
+  const target=s.foe>=0?cast:enemy
+  const impulse=s.blocked?5:s.kill?85:s.finisher?51:s.heavy?36:24
+  target.reaction={start:effects.now(),kill:s.kill,blocked:s.blocked,dx:s.dx*impulse,dy:s.dy*impulse}
+  act(s.foe<0,s.kill?'fall':s.blocked?'block':'hurt',s.heavy)
+ }
+ // The impact pose is locked in simulation time. Only opaque sprite pixels
+ // are bleached. The marker and the UI remain fully legible.
+ function react(a,time){
+  const r=a.reaction
+  if(!r)return
+  const ms=Math.max(0,time-r.start),f=Math.min(1,ms/(r.kill?370:255))
+  const amount=r.kill?1-(1-f)**3:Math.sin(f*Math.PI)*(1-f)**2*3.25
+  a.canvas.style.translate=Math.round(amount*r.dx)+'px '+Math.round(amount*r.dy+(r.kill?f*f*68:0))+'px'
+  if(!r.kill&&f>=1){a.reaction=null;a.canvas.style.translate='';return}
+  const {g,canvas}=a
+  g.save();g.resetTransform()
+  if(!r.blocked&&ms<36){
+   g.globalCompositeOperation='source-atop'
+   g.globalAlpha=1-ms/36;g.fillStyle='#ffffff'
+   g.fillRect(0,0,canvas.width,canvas.height)
+  }
+  if(r.kill&&ms>80){
+   // Rows fragment in a deterministic order as the body falls.
+   const q=Math.min(1,(ms-80)/250)
+   g.globalCompositeOperation='destination-out'
+   for(let y=0;y<canvas.height;y+=6){
+    const cut=canvas.width*(1.6*q-.6*((y*73%107)/107))
+    if(cut>0)g.fillRect(r.dx>0?0:canvas.width-cut,y,Math.ceil(cut),6)
+   }
+  }
+  g.restore()
  }
  // Key poses align the full extension with the 255ms contact in effects.js.
  function sample(a,time,low){
@@ -70,8 +108,10 @@ const actors=(()=>{
   if(isHero)heroPose(g,id,pose,t)
   else if(!id)scout(g,pose,t)
   else if(id===1)twins(g,pose,t)
+  else if(id===4&&chapter===2&&frames.medusa)medusa(g,pose,t)
   else if(id===4)seraph(g,pose,t)
   else armored(g,id,pose,t)
+  react(a,time)
   a.node.classList.add('rigged')
  }
  function hinge(g,x,y,angle,fn){
@@ -234,10 +274,29 @@ const actors=(()=>{
    })
   }
  }
+
+ function medusa(g,{pull,strike,hurt},t){
+  const s=frames.medusa
+  g.translate(614+hurt*54-strike*86,600+Math.sin(t*3)*16-pull*38)
+  g.scale(.50,.50)
+  const arms=[
+   [424,560,[0,617,347,630,410,548,461,569,418,674,297,742,167,791,170,1024,0,1024],.84],
+   [500,631,[112,1238,177,1035,169,752,427,713,479,622,534,626,495,767,398,888,419,1095,264,1253],.65],
+   [570,647,[402,1196,420,814,543,733,551,643,606,634,621,793,553,870,706,940,619,1211],.48],
+   [633,600,[602,584,656,581,704,676,866,736,1011,911,905,1200,700,1250,664,1039,800,875,646,759],.87],
+   [758,565,[719,576,783,557,825,631,884,613,1254,534,1254,1080,1024,1005,998,755,811,741,764,683],-.41]
+  ]
+  arms.forEach(([x,y,bounds,sweep],i)=>hinge(g,x,y,.12*Math.sin(t*3+i)+sweep*(strike-.4*pull)-.25*hurt,()=>part(g,s,bounds)))
+  hinge(g,625,547,.045*Math.sin(t*3)+.22*hurt-.16*strike,()=>{
+   part(g,s,[173,0,1174,0,1160,572,811,625,780,566,723,574,731,659,674,662,650,584,601,602,608,643,544,661,532,635,475,625,476,657,425,647,452,578,412,559,364,615,211,602])
+   lens(g,428,399,27+49*pull+21*strike,'#ff8e23')
+  })
+ }
+ load('medusa','sequence/medusa')
  load('heroes','sequence/heroes')
  load('cast','rainport/cast')
  load('foes','rainport/foes')
  matchMedia('(prefers-reduced-motion:reduce)').addEventListener('change',reset)
- return {wake,reset,act}
+ return {wake,reset,act,recoil,sync}
 })()
 

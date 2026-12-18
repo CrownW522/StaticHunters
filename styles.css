@@ -1,0 +1,20 @@
+.schoolSelect{background:#211e39;color:var(--gold);border:2px solid #9285a9;padding:6px 12px;font:inherit;cursor:pointer}
+.schoolSelect:focus{outline:2px solid var(--mint)}
+#startSchool,#shopSchool{display:flex;align-items:center;justify-content:center;gap:12px;color:#d6d1ea;font-size:clamp(14px,1.85vh,24px);margin:1vh auto}
+#startSchool span{max-width:65vw;text-align:left}
+#buildTools,#schoolTools{display:flex;align-items:center;gap:8px}
+#buildTools{justify-content:space-between;margin-bottom:1vh}
+#buildTools #tierPicker{margin:0}
+#schoolTools button,#schoolTools select{font-size:clamp(13px,1vw,19px);padding:5px 12px;margin:0;color:var(--accent,var(--mint))}
+#schoolTools button{border:1px solid var(--accent,var(--mint));background:#1e283d}
+#flow{display:grid;gap:5px;position:absolute;left:38px;top:330px;z-index:3;pointer-events:none}
+#flow span{font-size:17px;padding:6px 12px;background:#16122bea;color:var(--accent);border-left:4px solid var(--accent);clip-path:var(--cut)}
+#hand .card.costly{opacity:.68;filter:saturate(.42)}
+#hand .card.kept{opacity:1;filter:drop-shadow(0 0 7px #6bffee)}
+#hand .card.kept kbd:after{content:'　已保留';color:var(--mint)}
+#hand .card.kept kbd{z-index:2}
+#arena.finishing #flow{visibility:hidden}
+#piles:after{content:'右键留牌 ×1';display:block;position:absolute;bottom:30px;font-size:15px;color:var(--mint)}
+#armorReadout{font-size:17px}
+@media(max-height:740px){#startSchool{margin:0 auto}#heroActions button{padding:7px 20px}.heroSelect>p{margin-bottom:1vh}#systemBox.heroSelect{padding-top:1vh}#roster .portrait{height:27vh}#shopSchool{margin:0}}
+

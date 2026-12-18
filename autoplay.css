@@ -1,0 +1,35 @@
+/* Playback controls share the existing fixed-size battle console. */
+#autopilot{position:absolute;right:36px;bottom:13px;width:234px;display:flex;gap:6px}
+#autopilot button{flex:1;margin:0;padding:7px 0;font:17px Pixel;color:#eceaf9;background:#18172e;border:1px solid #696583;box-shadow:inset 0 -3px #0b0c20;clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)}
+#autopilot button[aria-pressed=true],#autopilot button:enabled:hover{border-color:#80f7f1;color:var(--mint);background:#153344}
+#autopilot #tempo:disabled{opacity:.55}
+#battlefield #end.casing{bottom:55px;font-size:23px;padding-block:18px}
+#battlefield.automatic #turn small{color:var(--mint)}
+#battlefield.automatic #hand .card{pointer-events:none}
+#battlefield.automatic #hand:empty:after{content:"正在结算"}
+#battlefield.automatic #hand .autoPick,#battlefield.automatic #heroSkill.autoPick{filter:brightness(1.24) drop-shadow(0 0 9px #65faff);transform:translateY(-18px);transition:transform .13s;z-index:4}
+#battlefield.automatic #heroSkill.autoPick{transform:translateY(-5px);opacity:1}
+#battlefield.automatic #heroSkill:disabled{opacity:.86}
+#tacticPanel{display:flex;gap:.55vw;align-items:center;flex-wrap:wrap;background:linear-gradient(95deg,#292846,#141930);padding:.6vh .8vw;margin:0 0 .85vh;border-left:3px solid var(--mint);font-size:clamp(13px,1.6vh,19px)}
+#tacticPanel b{color:var(--mint)}
+#tacticPanel button{margin:0;font-size:inherit;padding:.5vh .9vw;background:#18172e;color:#eceafa;border:1px solid #6a6b93;box-shadow:none}
+#tacticPanel button.chosen{background:#ffcf70;color:#180d20;border-color:#ffedb3}
+#tacticPanel small{color:#ffde9d;font-size:inherit;margin-left:auto}
+.battleReport{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.45em 1.3em;color:#bfcce4;font-size:clamp(14px,1.85vh,22px);margin:.6vh 0}
+.battleReport b{color:var(--mint)}
+.battleReport strong{color:var(--gold)}
+@media(prefers-reduced-motion:reduce){#battlefield.automatic #hand .autoPick{transition:none}}
+#battlefield.automatic #piles:after{content:'自动留牌 ×1'}
+#battlefield.autoPaused #hand .card{pointer-events:auto;cursor:help}
+#modal .battleReport button.reviewBtn,#tacticPanel button.reviewBtn{margin:0;border:1px solid #67c7cd;color:#97f9ff;background:#1c3543;box-shadow:none;font-size:inherit;padding:.4vh .75vw}
+#modal .battleReport button.reviewBtn:hover,#tacticPanel button.reviewBtn:hover{background:#2f5b70}
+#systemBox.system.review{width:min(810px,94vw);max-width:none;max-height:94vh;overflow:auto}
+.review table{width:100%;border-collapse:collapse;margin:.6vh auto;text-align:right;font-size:clamp(14px,1.85vh,19px);font-variant-numeric:tabular-nums}
+.review th,.review td{padding:.58vh 1em;border-bottom:1px solid #363550}
+.review th{color:#8df5f3;background:#272644}
+.review td:nth-child(3){width:32%;background:linear-gradient(90deg,#284b65 var(--share),#161a32 var(--share));color:#ffe5a3}
+.review tr :first-child{text-align:left}
+.review tr.unused{opacity:.6}
+#battlefield.automatic #streak[data-tier="gold"] strong{color:#fff7bc;text-shadow:0 4px #941833,0 0 16px #f65015,0 -2px #461326;font-size:41px}
+#battlefield.automatic #streak[data-tier="cyan"] strong{color:#90ffff;text-shadow:0 4px #152847,0 0 11px #205abb}
+
