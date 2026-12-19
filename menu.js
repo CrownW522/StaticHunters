@@ -1,5 +1,5 @@
 const systemBox=$('systemBox')
-const phases={play:'战斗中',reward:'开包选牌',map:'行进地图',event:'随机事件',shop:'商店',rest:'休整站',remove:'删牌',story:'备份室',won:'已通关',lost:'本局结束'}
+const phases={play:'战斗中',reward:'开包选牌',map:'行进地图',event:'随机事件',shop:'商店',rest:'休整站',remove:'删牌',story:'备份室',prologue:'序章',towerTalk:'第一章尾声',finalTalk:'第二章尾声',won:'章节结算',lost:'本局结束'}
 const prefs={auto:true,tempo:1,music:42,volume:65,rain:true,shake:true,reduced:false,fullscreen:false}
 let slot=0,activeEvent,pendingPack,victoryNote,currentTab,menuBack=()=>{},lastData='',restoring=false
 const slotKey=i=>'rainoff.slot.'+i
@@ -14,7 +14,7 @@ function warning(msg){
 function snapshot(){
  return {version:2,training,kit,flow,focusSchool,tally,armor,secondShell,fracture,profiles,chapter,crew,squad,assisted,hits,coils,heroId,starterCount,skillUsed,phase,hp,deck,stage,hull,max,round,ap,shield,marked,power,coat,hand,draw,discard,ending,
   credits,cycle,elite,events,stock,packs,removed,receipt,chain,bonusRoll,historyIds,reserve,loadout,trail,selected,mapNotice,
-  activeEvent,currentTab,victoryNote,tip:$('tip').textContent,pack:phase==='reward'?pendingPack():null}
+  activeEvent,currentTab,victoryNote,dialogueLine:['prologue','towerTalk','finalTalk'].includes(phase)?dialogueLine:null,tip:$('tip').textContent,pack:phase==='reward'?pendingPack():null}
 }
 function checkpoint(force=false){
  soundtrack.sync()
@@ -81,7 +81,8 @@ function resumeSlot(i){
    case 'remove':removeCard();break
    case 'event':randomEvent('收到一段失真的录音。',activeEvent);break
    case 'story':story();break
-   case 'won':afterDraft(victoryNote);break
+   case 'prologue':case 'towerTalk':case 'finalTalk':playDialogue(phase,s.dialogueLine??0);break
+   case 'won':chapterSummary();break
    case 'reward':{
     const r=s.pack
     const done=r.mode==='starter'?collectStarter:r.mode==='shop'?collectShop:r.skip?afterDraft:msg=>{receipt=msg;shop()}

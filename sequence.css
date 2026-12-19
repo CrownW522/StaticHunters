@@ -48,7 +48,7 @@ body.lowMotion #decode .foil:after{animation:none}
 .hunter:hover:after{content:attr(data-name);z-index:2;top:0;bottom:auto;left:0;height:auto;width:max-content;transform:translate(-50%,-110%);font-size:clamp(12px,1.7vh,22px);color:#f5f5ff;background:#090d25ed;border-bottom:2px solid #61efff;padding:.32em .75em;opacity:1}
 .hunter[data-key=zero]:before{transform:translateX(-58%)}
 .hunter[data-key=ran]:before{transform:translateX(-56%)}
-.hunter[data-key=zero] i{position:absolute;top:10%;left:calc(-.18 * var(--scale)*var(--unit));height:13%;aspect-ratio:1;border-radius:100%;background:radial-gradient(#a5ffff90,#19edff40 32%,transparent 69%);mix-blend-mode:screen;animation:cardPulse 3s ease-in-out infinite}
+.hunter[data-key=zero] i{position:absolute;top:16%;left:calc(.068 * var(--scale)*var(--unit));height:15%;aspect-ratio:1;border-radius:100%;background:radial-gradient(#a5ffff90,#19edff40 32%,transparent 69%);mix-blend-mode:screen;animation:cardPulse 3s ease-in-out infinite}
 @keyframes cardPulse{50%{opacity:.3;transform:scale(.76)}}
 #evening{position:absolute;inset:0;display:block;width:100%;height:100%;image-rendering:pixelated}
 .titleScreen:before{content:'';position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(90deg,#04051cef,#080824ab 22%,transparent 39%),linear-gradient(transparent 80%,#05091d88)}

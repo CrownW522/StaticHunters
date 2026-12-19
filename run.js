@@ -61,12 +61,14 @@ function finish(){
 }
 function afterDraft(note){
  victoryNote=note
- if(stage===3&&chapter===1){chapterGate(note);return}
- if(stage===3){
-  runScreen('won','第二章终幕 · 潮声归来',(ending?'鲸歌解开了所有记忆锁。妹妹牵着你走过堤岸，城里的一万盏灯逐一亮起。':'你带妹妹浮上海面。深处还有一座沉睡的城，等待下一次潜航。')+'<br>'+note+'。继续将保留卡组与余额，回满生命，敌人生命 +18、攻击 +2。')
-  choices(action('全新开局',()=>newGame(slot)),action('进入下一周目',()=>{cycle++;hp=vitality();closeBox();beginCity()},false,'primary'));return
- }
+ if(stage===3){playDialogue(chapter===1?'towerTalk':'finalTalk');return}
  openMap(note)
+}
+function chapterSummary(){
+ const note=victoryNote
+ if(chapter===1){chapterGate(note);return}
+ runScreen('won','第二章终幕 · 潮声归来',(ending?'记忆锁已解除。雨港全城恢复了信号。':'你带妹妹浮上海面。深处还有一座沉睡的城，等待下一次潜航。')+'<br>'+note+'。继续将保留卡组与余额，回满生命，敌人生命 +18、攻击 +2。')
+ choices(action('全新开局',()=>newGame(slot)),action('进入下一周目',()=>{cycle++;hp=vitality();closeBox();beginCity()},false,'primary'))
 }
 function heal(n){hp=Math.min(vitality(),hp+n)}
 function randomEvent(note,id=events.pop()){
@@ -125,7 +127,7 @@ function removeCard(){
 }
 function story(){
  if(chapter===2){deepStory();return}
- runScreen('story','第 09 层　·　备份室','「哥，别关机。这里还有一万个人。」<br>备用电源只够执行一条指令。')
+ runScreen('story','第 09 层　·　备份室','「姐，别关机。这里还有一万个人。」<br>备用电源只够执行一条指令。')
  choices(action('修复自身　生命 +12',()=>{heal(12);openMap('修复完成 · 准备进入核心塔')}),action('释放全城记忆　加入回声',()=>{ending=true;openMap(obtain(11,deck)+' · 准备进入核心塔')}))
 }
 let chain=[],bonusRoll=false

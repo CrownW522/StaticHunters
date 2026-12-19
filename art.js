@@ -42,7 +42,15 @@ function presentPack(grid,title,count,decode){
 }
 // Each sheet has three columns and two rows. The card IDs stay stable for saves.
 const sheetIndex=[0,6,1,7,4,3,8,2,5,9,10,11]
+const supportArt={8:'aoi',18:'mio',20:'ritsu',22:'su',23:'ran'}
+function hunterArt(el,key){
+ el.style.backgroundImage='url(pixel/hunters/'+key+'.png)'
+ el.style.backgroundSize='cover'
+ el.style.backgroundPosition='center'
+ el.style.setProperty('--portrait',({aoi:'9%',mio:'3%',ritsu:'0%',su:'14%',ran:'31%'})[key]||'18%')
+}
 function illustrate(el,n){
+ if(supportArt[n])return hunterArt(el,supportArt[n])
  if(n>=30){
   const k=n-30
   el.style.backgroundImage='url(pixel/sequence/schools.png)'

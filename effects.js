@@ -96,23 +96,70 @@ const effects=(()=>{
  }
  // Each row is a runner, a wind-up and a full extension. Anchor to the ground,
  // then align the projectile origin with the weapon in the attack frame.
- const sheets=['assistA','assistB'].map(name=>{
+ const sheets=['assistA','assistB','aoi','ritsu'].map(name=>{
   const img=new Image();img.src='pixel/sequence/'+name+'.png';return img
  })
  // source y, floor, x cuts, torso anchor for each frame, weapon tip
+ const poseSheets=[0,2,0,0,3,1,1,1]
  const poses=[
   [21,330,[0,320,635,1086],[182,495,813],1054,180],
-  [368,710,[0,310,640,1086],[158,480,815],1026,655],
+  [0,345,[0,208,425,867],[98,311,585],848,181],
   [733,1064,[0,302,618,1086],[170,448,794],1055,922],
   [1091,1433,[0,289,600,1086],[158,450,810],1031,1234],
-  [10,342,[0,325,645,1086],[165,490,831],1030,198],
+  [0,345,[0,330,640,1075],[154,461,849],1050,136],
   [357,698,[0,306,589,1086],[157,456,775],1019,505],
   [709,1057,[0,312,607,1086],[157,467,804],1008,864],
   [1071,1434,[0,293,600,1086],[165,473,798],1054,1274]
  ]
+ // Attachment points in the three poses of each support sheet. Local cloth
+ // motion uses the strike clock so it pauses on the same frame as the actor.
+ const costumePoses={
+  2:[[164,877],[442,899],[772,927]],
+  6:[[153,824],[433,884],[775,871]],
+  7:[[228,1198],[528,1277],[868,1263]]
+ }
+ function costume(row,frame,t,behind){
+  const [x,y]=costumePoses[row][frame]
+  const wave=Math.round(8*Math.sin(t*18))
+  g.save()
+  g.translate(x,y)
+  function shape(color,points,edge='#161429'){
+   g.fillStyle=color;g.beginPath()
+   for(let i=0;i<points.length;i+=2)g.lineTo(points[i],points[i+1])
+   g.closePath();g.fill()
+   if(edge){g.strokeStyle=edge;g.lineWidth=3;g.lineJoin='round';g.stroke()}
+  }
+  if(row===7&&!behind){
+   // Ran's face covering follows the chin, with the red scarf underneath.
+   shape('#282339',[-19,-4,2,-1,17,-6,20,-1,14,10,4,16,-16,9])
+   shape('#50435b',[-16,-2,4,3,15,-2,0,7],null)
+   shape('#151528',[-12,4,9,12,2,14],null)
+  }
+  if((row===2||row===6)&&behind){
+   const ice=row===2,tip=frame===1?115:151,drop=(frame===0?75:101)+wave
+   if(!ice)g.globalAlpha*=.84
+   shape(ice?'#9aaddd':'#37bbad',[4,-8,-39,10,-97,drop-38,-tip,drop-21,-tip+27,drop+12,-74,drop+3,-22,75,10,28])
+   shape(ice?'#e6f3ff':'#97ffe3',[0,-6,-42,17,-95,drop-30,-tip+7,drop-20,-113,drop-17,-60,drop-22,-26,52],null)
+   shape(ice?'#5570a3':'#218c92',[-38,45,-101,drop-8,-tip+35,drop+4,-72,drop-2],null)
+   shape(ice?'#d8edff':'#c6ffe6',[-106,drop-28,-tip+5,drop-20,-tip+22,drop-19,-93,drop-33],null)
+   shape(ice?'#7484b6':'#1d928e',[-90,drop-23,-tip+14,drop-14,-72,drop-24],null)
+   shape('#fff0ad',[-tip+4,drop-18,-tip+28,drop+7,-90,drop+3,-tip+27,drop+12],null)
+  }
+  if(row===2&&!behind){
+   if(!frame){
+    shape('#afb6dd',[8,2,34,11,42,34,27,54,7,53,10,31,-9,22])
+    shape('#f4fcff',[10,10,31,12,37,26,23,30,19,46,12,45,15,29,1,22],null)
+    shape('#6776a1',[26,34,40,29,29,48,23,51],null)
+   }
+   shape('#9eb5e2',[-23,-4,-10,-14,12,-10,23,8,7,19,-25,14])
+   shape('#f0f8ff',[-22,-5,-8,-13,12,-9,18,6,1,11,-20,9],null)
+   shape('#2479b0',[-12,-3,-5,-3,-3,-10,0,-4,8,-4,2,1,4,8,-3,4,-10,7,-8,1],null)
+  }
+  g.restore()
+ }
  function assistAttack(s,t){
   if(t>.51)return
-  const [name,c,row]=assistStyle[s.assist],sheet=sheets[row>>2]
+  const [name,c,row]=assistStyle[s.assist],sheet=sheets[poseSheets[row]]
   const [top,floor,cuts,anchor,tip,tipY]=poses[row]
   const frame=t<.088?0:t<.184?1:2
   const h=canvas.height,scale=Math.min(.67,h*.00186),ground=h*.90
@@ -134,12 +181,17 @@ const effects=(()=>{
    const ay=y-(20+i*19),offset=(i*39+Math.floor(t*325))%86
    line([[x-offset-70,ay],[x-offset+9,ay]],c+'95',i%3+1)
   }
-  const sx=cuts[frame]
   if(sheet.naturalWidth){
+   const sx=cuts[frame]
+   g.save()
    g.imageSmoothingEnabled=false
-   g.drawImage(sheet,sx,top,cuts[frame+1]-sx,floor-top,
-    Math.round(x+(sx-anchor[frame])*scale),Math.round(y+(top-floor)*scale),
-    Math.round((cuts[frame+1]-sx)*scale),Math.round((floor-top)*scale))
+   g.translate(Math.round(x),Math.round(y))
+   g.scale(scale,scale)
+   g.translate(-anchor[frame],-floor)
+   if(costumePoses[row])costume(row,frame,t,true)
+   g.drawImage(sheet,sx,top,cuts[frame+1]-sx,floor-top,sx,top,cuts[frame+1]-sx,floor-top)
+   if(costumePoses[row])costume(row,frame,t,false)
+   g.restore()
   }
   // The call sign follows the fighter, separate from the damage readout.
   const label=cards[s.assist][0].split(' ')[0]+'  /  '+name

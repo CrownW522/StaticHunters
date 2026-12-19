@@ -15,7 +15,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
   await ev(()=>{prefs.music=prefs.volume=0;prefs.reduced=true;applyPrefs()})
   await p.click('#newGame');await p.click('#skipTraining')
   await p.selectOption('#startSchool select','0')
-  await p.click('#confirmHero')
+  await p.click('#confirmHero');await p.click('#skipScene')
   for(let i=0;i<3;i++){await p.click('#decode');await p.click('#collect')}
   await p.click('#cityMap nav .unclaimed')
   const choices=await ev(()=>kit.offers)

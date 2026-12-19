@@ -62,14 +62,14 @@ function chooseHero(i){
  const confirm=action('',()=>{clearScreens();slot=i;lastData='';training=skip?freeTraining():progress;start(pick);checkpoint(true)},false,'primary')
  confirm.id='confirmHero'
  function select(index){
-  pick=index;confirm.textContent='选择'+heroes[index].name+'　·　开包 ▸'
+  pick=index;confirm.textContent='选择'+heroes[index].name+'　·　进入序章 ▸'
   ;[...$('roster').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===pick))
  }
  heroes.forEach((h,k)=>{
   const b=action('',()=>select(k),false,'identity')
   b.dataset.hero=k
   const list=[...new Set(h.deck)].map(n=>cards[n][0]+' ×'+h.deck.filter(v=>v===n).length)
-  b.innerHTML='<div class="portrait"><i class="sprite"></i><small>0'+(k+1)+'　/　'+h.style+(saved[k]&&progress.level===finalLesson?' · 改造 '+saved[k].levels.reduce((a,b)=>a+b,0)+' 级':'')+'</small></div><div class="bio"><h3>'+h.name+'　<em>'+h.job+'</em></h3><b>'+h.skill+'　·　Q</b><p>'+h.effect+'每场限用一次，不耗行动点。</p><div class="kit">'+list.map(s=>'<span>'+s+'</span>').join('')+'</div></div>'
+  b.innerHTML=`<div class="portrait"><img class="pilotArt" src="pixel/portraits/${k?'aoi':'zero'}.png" alt="${h.name}"><i class="sprite"></i><small>0`+(k+1)+'　/　'+h.style+(saved[k]&&progress.level===finalLesson?' · 改造 '+saved[k].levels.reduce((a,b)=>a+b,0)+' 级':'')+'</small></div><div class="bio"><h3>'+h.name+'　<em>'+h.job+'</em></h3><b>'+h.skill+'　·　Q</b><p>'+h.effect+'每场限用一次，不耗行动点。</p><div class="kit">'+list.map(s=>'<span>'+s+'</span>').join('')+'</div></div>'
   $('roster').append(b)
  })
  $('heroActions').append(action('返回主菜单',home),confirm)
@@ -104,5 +104,5 @@ function renderHero(){
  b.disabled=skillUsed
  b.title=hero().effect
  b.innerHTML='<i class="illustration"></i><div><b>'+hero().skill+'</b><span>'+(skillUsed?'本场已使用':'[Q] 战斗限一次')+'</span></div>'
- illustrate(b.firstChild,heroId?8:7)
+ hunterArt(b.firstChild,heroId?'aoi':'zero')
 }

@@ -1,0 +1,42 @@
+/* The horizon is kept between the two life-size portraits. */
+#modal.dialogue{
+ position:fixed;inset:0;margin:0;padding:0;border:none;max-width:none;max-height:none;width:100%;height:100%;
+ background:#090d25;overflow:hidden;box-shadow:none;text-align:left;color:#f4f6ff;
+ --scene:url(pixel/sequence/rooftop.png);--inset:max(5vw,(100vw - 170vh)/2)
+}
+#modal.towerTalk{--scene:url(pixel/rainport/harbor.png)}
+#modal.finalTalk{--scene:url(pixel/sequence/abyss.png)}
+.conversation{height:100%;isolation:isolate;cursor:pointer;--ui:clamp(14px,min(1.26vw,2.15vh),25px)}
+.sceneStage{position:absolute;inset:0;z-index:-1;overflow:hidden;background:
+ linear-gradient(180deg,#060926b0,transparent 23%,transparent 50%,#080822 99%),
+ linear-gradient(90deg,#090722aa,transparent 32%,transparent 68%,#090722aa),var(--scene) center/cover}
+.sceneStage:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 48%,#08051e55 66%,#06061cf2 99%)}
+.speakerArt{position:absolute;top:12%;height:min(112vh,72vw);left:calc(50% - min(22vw,36vh) + var(--side)*min(44vw,72vh));
+ transform:translate(-50%,2.4%) scaleX(var(--flip));filter:brightness(.56) saturate(.72) drop-shadow(0 0 14px #050522);
+ transition:filter .22s,transform .22s;pointer-events:none}
+.speakerArt.speaking{transform:translate(-50%,0) scaleX(var(--flip));filter:drop-shadow(0 0 12px #090522bf) drop-shadow(0 0 3px var(--voice))}
+.sceneTop,.talkControls,.sceneTop>div,.speakerPlate{display:flex;align-items:center}
+.sceneTop{position:absolute;inset:4.2% var(--inset) auto;gap:1vw;font-size:var(--ui)}
+.sceneTop>div{gap:1.6em;margin-right:auto;padding:.66em 2em .66em 1em;background:#0c1029e8;border-left:5px solid #ffbd66;clip-path:var(--cut)}
+.sceneTop b{color:#ffda8d;letter-spacing:.08em}
+.sceneTop span{color:#cfddff;font-size:.92em}
+#modal.dialogue button{margin:0;font-size:var(--ui);line-height:1.3;padding:.52em 1em;clip-path:var(--cut);white-space:nowrap}
+#modal.dialogue button:not(.primary){background:#10142eeb;color:#d5dff6;border:1px solid #7087b0;box-shadow:inset 0 -3px #030619}
+#modal.dialogue button:hover:enabled,#modal.dialogue button:focus-visible{border-color:#fff;color:white;background:#344c75}
+.speechPanel{position:absolute;bottom:5.5%;left:var(--inset);right:var(--inset);padding:0 max(3.2vw,32px);font-size:var(--ui);background:
+ linear-gradient(115deg,color-mix(in srgb,var(--voice) 9%,transparent),transparent 45%),
+ repeating-linear-gradient(0deg,#14152adc 0 2px,#101027dc 2px 4px),#070b20db;
+ border:2px solid #627895;border-top-color:var(--voice);box-shadow:0 0 0 5px #070b1ed9,0 12px 50px #000a,inset 0 0 0 5px #0b0f25}
+.speechPanel:after{content:"";position:absolute;right:1%;top:6px;width:9%;height:6px;background:repeating-linear-gradient(-55deg,var(--voice) 0 6px,transparent 6px 10px)}
+.speakerPlate{position:absolute;transform:translateY(-55%);height:2.8em;gap:1.1em;padding-right:2.6em;color:var(--voice);background:#10142e;clip-path:polygon(0 0,100% 0,calc(100% - 1.35em) 100%,0 100%);border-bottom:2px solid var(--voice)}
+.speakerPlate b{background:var(--voice);color:#0c1025;font-size:1.34em;letter-spacing:.07em;line-height:2.1;padding:0 1.65em 0 1em;clip-path:polygon(0 0,100% 0,calc(100% - 1em) 100%,0 100%)}
+.speechLine{font-size:clamp(19px,min(2.02vw,3.45vh),42px);line-height:1.63;letter-spacing:.035em;min-height:3.26em;padding:1.33em 0 .42em;box-sizing:content-box;text-shadow:1px 2px 2px #000;overflow-wrap:anywhere}
+.talkControls{border-top:1px solid #4f577b;gap:1.1em;padding:1.42vh 0 1.75vh;color:#afbad9}
+.talkCount{color:var(--voice);letter-spacing:.08em}
+.talkTrack{height:6px;width:min(15vw,230px);background:linear-gradient(90deg,var(--voice) var(--read),#3b435f var(--read));margin-right:auto}
+.keyHelp{font-size:.9em}
+#modal #talkNext{min-width:10.2em;background:var(--voice);color:#0c1124;border:1px solid #fff9;box-shadow:inset 0 -4px #0c11243a}
+body.lowMotion .speakerArt{transition:none}
+@media(prefers-reduced-motion:reduce){.speakerArt{transition:none}}
+@media(max-width:900px),(max-height:560px){.keyHelp{display:none}.sceneTop>div{gap:.6em}.talkControls{gap:.7em}.speechPanel{padding:0 2.6vw}.speechLine{font-size:clamp(16px,2.2vw,21px)}}
+@media(max-aspect-ratio:5/4){.speakerArt{top:17%;height:83vw}.sceneTop span{display:none}.talkTrack{width:9vw}.speechLine{font-size:2.5vw}}

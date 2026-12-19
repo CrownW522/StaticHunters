@@ -35,7 +35,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
    await click('#newGame');await click('.identity[data-hero="'+heroIndex+'"]')
    await shot('select')
    assert(await ev(()=>$('confirmHero').getBoundingClientRect().bottom<=innerHeight))
-   await click('#confirmHero')
+   await click('#confirmHero');await click('#skipScene')
    assert.equal(await ev(()=>heroId),heroIndex)
    assert(await ev(()=>!kit.parts&&!kit.claims&&!squad.length&&!Object.keys(crew).length))
    for(let i=0;i<3;i++){

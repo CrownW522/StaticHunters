@@ -1,10 +1,10 @@
 # Static Hunters · 信标猎手
 
-**赛博朋克像素风肉鸽卡牌游戏**　|　Windows 64 位　·　单人离线　·　中文
+**赛博朋克像素风肉鸽卡牌游戏**　|　Windows 64 位　·　Android 横屏测试版　·　单人离线　·　中文
 
-[**下载 Windows 试玩版**](https://github.com/CrownW522/StaticHunters/releases/latest/download/StaticHunters-Win64.zip)　·　[版本记录](https://github.com/CrownW522/StaticHunters/releases)　·　[玩法指南](#玩法指南)　·　[从源码构建](#从源码构建)
+[**下载 Windows 试玩版**](https://github.com/CrownW522/StaticHunters/releases/latest/download/StaticHunters-Win64.zip)　·　[**下载安卓 APK**](https://github.com/CrownW522/StaticHunters/releases/latest/download/StaticHunters-Android-test.apk)　·　[版本记录](https://github.com/CrownW522/StaticHunters/releases)　·　[玩法指南](#玩法指南)　·　[从源码构建](#从源码构建)
 
-![零号、夜刃和雨港的支援队员](docs/static-hunters.png)
+![零号、葵和雨港的支援队员](docs/static-hunters.png)
 
 雨港市的主脑「白夜」掌管着整座城市的梦。为了找回妹妹的记忆，你要穿过霓虹夜市，闯入核心塔，再潜入第二章的海底歌剧院。
 
@@ -12,7 +12,19 @@
 
 ## 开始游戏
 
-下载并完整解压 **StaticHunters-Win64.zip**，打开 **StaticHunters** 文件夹，双击 **StaticHunters.exe**。请保留同目录的资源和 DLL。游戏使用 Microsoft Edge WebView2 运行时，进度保存在本机。
+**Windows**　下载并完整解压 **StaticHunters-Win64.zip**，打开 **StaticHunters** 文件夹，双击 **StaticHunters.exe**。请保留同目录的资源和 DLL。游戏使用 Microsoft Edge WebView2 运行时，进度保存在本机。
+
+**Android**　将 **StaticHunters-Android-test.apk** 下载到手机并安装，横屏游玩。最低系统版本为 Android 8.0，建议更新 Android System WebView。轻触出牌，长按留牌，再次长按取消。点击卡包或横划封口即可开包。系统返回键可在战斗中打开菜单。两端存档分别保存在本机。
+
+## v0.3.0 · 雨声里的信标
+
+选角后，雨声里传来两短一长的敲门声。跟随零号或葵追查信号，击败每章首领、领完奖励后继续剧情。角色对话采用正常比例立绘，战斗使用像素形象。可以回看上一句、跳过剧情，或存档后接着读。
+
+| 序章 · 雨港市 | 安卓横屏 · 触控模拟 |
+| --- | --- |
+| ![零号与葵的天台对话](docs/story.png) | ![安卓横屏战斗布局](docs/android-fight.png) |
+
+安卓测试版已通过四种尺寸的浏览器触控模拟，尚未在安卓真机上验证。
 
 ## 这一局怎么打
 
@@ -185,7 +197,9 @@
 
 ## 从源码构建
 
-在 Windows PowerShell 中进入仓库目录，运行 `.\build.ps1`。首次构建会从 NuGet 下载 WebView2 SDK，完成后生成 `dist/StaticHunters.exe` 和 `StaticHunters-Win64.zip`。
+**安卓测试包**　使用 Windows 和 PowerShell 7。将 JDK 17、Android SDK Platform 35 和 Build Tools 35.0.0 分别放到仓库下的 `build/droid/jdk-17*`、`build/droid/android-35` 和 `build/droid/android-15` 目录，对应文件为 `bin/java.exe`、`android.jar` 和 `aapt2.exe`。运行 `.\android\build.ps1` 生成并校验 APK。首次构建会在本地创建测试签名，使用不同签名的自建包无法覆盖安装发布包。安装 Playwright 和 Edge 后，可运行 `node android/test-phone.cjs` 模拟触控。
+
+**Windows 试玩包**　在 Windows PowerShell 中进入仓库目录，运行 `.\build.ps1`。首次构建会从 NuGet 下载 WebView2 SDK，完成后生成 `dist/StaticHunters.exe` 和 `StaticHunters-Win64.zip`。
 
 <details>
 <summary>验证与音乐制作</summary>

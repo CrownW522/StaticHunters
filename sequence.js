@@ -2,15 +2,15 @@
 // Cards identify support characters. Position and depth are only for the rooftop.
 const rooftopCast=[
  // ID, asset, face X (% of scene), standing height, floor Y, face X (% of PNG)
- [3,   'crow',  43.5,47,  74, 64],
- [18,  'mio',   38.65,42,  78, 55],
+ [3,   'crow',  42.5,47,  74, 64],
+ [18,  'mio',   38.65,42,  78, 56],
  [19,  'yue',   83.4,53,  74, 56],
  [21,  'en',    94.4,45,  76, 50],
- [null,'zero',  59.4,72,  91, 57],
- [23,  'ran',   70.3,70,  90, 59],
- [8,   'aoi',   49.7,50,  81, 42],
- [22,  'su',    78,  43,  78, 55],
- [20,  'ritsu', 89,  44,  80, 50]
+ [null,'zero',  58.7,70,  91, 54],
+ [23,  'ran',   70.3,70,  90, 67],
+ [8,   'aoi',   50.1,51,  74, 49],
+ [22,  'su',    78,  43,  78, 44],
+ [20,  'ritsu', 89,  44,  80, 46]
 ]
 function titleCast(){
  return '<div class="rooftopCast">'+rooftopCast.map(([id,key,x,height,ground,anchor])=>{

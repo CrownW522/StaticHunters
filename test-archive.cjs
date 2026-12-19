@@ -67,7 +67,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
     await p.keyboard.press('Escape')
    }
   }
-  await ev(()=>{localStorage.removeItem(slotKey(1));newGame(2);$('skipTraining')?.click();$('confirmHero').click()})
+  await ev(()=>{localStorage.removeItem(slotKey(1));newGame(2);$('skipTraining')?.click();$('confirmHero').click();$('skipScene').click()})
   assert.equal(await ev(()=>tally.total),0)
   await p.reload()
   assert(await ev(()=>library.has(29)&&records().length===2&&records()[0].total===904))

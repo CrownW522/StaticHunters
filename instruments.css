@@ -18,10 +18,10 @@
 #mapStats .pilotID{justify-content:flex-start;padding-left:.45em;background:linear-gradient(100deg,#121329,#272844);clip-path:polygon(0 12px,12px 0,100% 0,100% 100%,0 100%)}
 #mapStats .pilotID i{
  width:calc(var(--railH) - 14px);height:calc(var(--railH) - 14px);flex:none;
- background:url(pixel/rainport/cast.png) 12% 25%/475% auto no-repeat,linear-gradient(125deg,#296281,#1b1932);
+ background:url(pixel/portraits/zero.png) 53% 0/236% auto no-repeat,linear-gradient(125deg,#296281,#1b1932);
  clip-path:var(--cut);box-shadow:inset 0 -3px var(--tint);image-rendering:pixelated
 }
-#mapStats[data-hero="1"] .pilotID i{background-position:51% 24%;background-color:#6b2a59}
+#mapStats[data-hero="1"] .pilotID i{background-image:url(pixel/portraits/aoi.png),linear-gradient(125deg,#953e68,#211930);background-position:47% 0;background-size:193% auto,cover}
 #mapStats small,#mapStats strong{display:block;white-space:nowrap;line-height:1.27}
 #mapStats strong{font-size:1.14em;text-shadow:0 2px #050517}
 #mapStats small{color:#b7bfdf;font-size:max(12px,.72em);letter-spacing:.07em}

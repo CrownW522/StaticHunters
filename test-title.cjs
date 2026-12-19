@@ -37,7 +37,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
    await key('Escape')
    await p.waitForSelector('#newGame')
   }
-  await p.click('#newGame');await p.click('#confirmHero')
+  await p.click('#newGame');await p.click('#confirmHero');await p.click('#skipScene')
   await p.waitForSelector('#decode');await p.mouse.move(10,10)
   assert((await p.locator('#decode .foil').evaluate(el=>getComputedStyle(el).backgroundImage)).includes('packet.png'))
   await p.waitForTimeout(500);await snap('titlePacket')

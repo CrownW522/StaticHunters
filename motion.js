@@ -95,7 +95,7 @@ const actors=(()=>{
  function paint(a,time,low){
   const isHero=a===cast,id=isHero?heroId:Number(a.node.dataset.enemy)
   const pose=sample(a,time,low)
-  const sheet=isHero?frames.heroes:id?frames.foes:frames.cast
+  const sheet=isHero?(id?frames.aoi:frames.heroes):id?frames.foes:frames.cast
   if(!sheet||!Number.isInteger(id)||low){a.node.classList.remove('rigged');return}
   const [x,y,w,h]=isHero?[0,0,550,680]:cells[id]
   const {canvas,g}=a
@@ -242,11 +242,11 @@ const actors=(()=>{
    })
   }
  }
- // Rectangles are measured against the two boot baselines on heroes.png.
+ // Rectangles are measured against the two boot baselines on the hero sheets.
  // Pivot on the planted foot as the torso shifts from crouch to extension.
  const heroesRect=[
   [[39,0,369,418,232,404],[451,34,398,380,672,402],[882,35,450,379,1085,402],[1342,0,419,415,1600,402]],
-  [[59,433,332,439,237,851],[476,437,318,428,652,849],[873,464,473,397,1040,843],[1360,442,393,421,1568,848]]
+  [[0,0,208,348,98,343],[208,0,217,348,311,343],[425,0,442,348,585,343],[867,0,253,348,1010,343]]
  ]
  function cel(g,s,rect,x,y,scale){
   const [sx,sy,w,h,cx,cy]=rect
@@ -254,20 +254,27 @@ const actors=(()=>{
  }
  function heroPose(g,id,p,t){
   const {kind,pull,strike,hurt,guard,ms}=p
-  const s=frames.heroes,beat=Math.sin(3*t),cast=kind==='cast'
+  const s=id?frames.aoi:frames.heroes,beat=Math.sin(3*t),cast=kind==='cast'
   const idx=kind==='idle'?0:kind==='block'?1:(kind==='hurt'||kind==='fall')?3:
    cast?(ms>65&&ms<398?1:0):ms<42?0:ms<187?1:ms<475?2:0
   const x=288+(cast?16:115)*strike-22*pull-69*hurt-18*guard
   const y=656-23*hurt-19*strike+6*pull
-  const k=id?1.55:1.61
+  const k=id?1.92:1.61
   if(!idx){
-   g.save();g.translate(x,y);g.scale(k,k);g.translate(id?-237:-232,id?-851:-404)
-   const tail=id?[79,465,221,439,230,469,193,518,178,569,195,587,156,641,80,654]:
-    [36,132,116,114,181,155,179,182,153,225,55,294]
-   const body=id?[222,430,381,432,381,861,132,861,130,680,156,641,195,587,178,569,193,518,230,469]:
-    [114,0,381,0,381,414,124,414,124,232,153,225,179,182,181,155,116,114]
-   hinge(g,id?201:172,id?502:165,.092*beat,()=>part(g,s,tail))
-   part(g,s,body);g.restore()
+   g.save();g.translate(x,y);g.scale(k,k)
+   if(id){
+    // Swing the ponytail on its tie while the boots stay planted.
+    g.translate(-98,-343)
+    const hair=[0,0,87,0,87,36,71,53,65,83,60,93,71,106,57,126,0,126]
+    const body=[87,0,208,0,208,348,0,348,0,126,57,126,71,106,60,93,65,83,71,53,87,36]
+    hinge(g,70,56,.055*beat,()=>part(g,s,hair))
+    part(g,s,body)
+   }else{
+    g.translate(-232,-404)
+    hinge(g,172,165,.092*beat,()=>part(g,s,[36,132,116,114,181,155,179,182,153,225,55,294]))
+    part(g,s,[114,0,381,0,381,414,124,414,124,232,153,225,179,182,181,155,116,114])
+   }
+   g.restore()
   }else{
    hinge(g,x,y,(cast?-.13*strike:0)+.06*strike-.1*hurt+.1*guard,()=>{
     cel(g,s,heroesRect[id][idx],x,y,k)
@@ -294,6 +301,7 @@ const actors=(()=>{
  }
  load('medusa','sequence/medusa')
  load('heroes','sequence/heroes')
+ load('aoi','sequence/aoi')
  load('cast','rainport/cast')
  load('foes','rainport/foes')
  matchMedia('(prefers-reduced-motion:reduce)').addEventListener('change',reset)

@@ -8,7 +8,7 @@ const cards=[
  ['急救贴',1,0,'恢复 5 生命。\n本场用后移除。'],
  ['反射回路',0,1,'造成 5 点伤害。\n按护盾值追加伤害。'],
  ['断电',0,2,'造成 17 点伤害。\n消耗标记，增伤16。'],
- ['葵 · 领航员',2,0,'有护盾时伤害 ×1.30'],
+ ['葵 · 机甲工程师',2,0,'有护盾时伤害 ×1.30'],
  ['相位外套',3,1,'立即及每回合盾+5。\n可叠加。'],
  ['超频电池',1,0,'获得 2 行动点。\n本场用后移除。'],
  ['回声',0,1,'造成 9 点伤害。\n施加标记。'],
@@ -59,7 +59,7 @@ function start(id=0){
  chain=[];historyIds=[];hand=[];draw=[];discard=[];victoryNote=null;currentTab='path'
  $('tip').textContent='';document.body.dataset.hero=id;document.body.classList.add('preparing')
  activeEvent=null;stock=packs=receipt=null;removed=false;mapNotice='';selected=null;pendingPack=null
- reserve=[];loadout=[];growth();hp=vitality();deck=[...hero().deck];credits=cycle=0;starterPack()
+ reserve=[];loadout=[];growth();hp=vitality();deck=[...hero().deck];credits=cycle=0;playDialogue('prologue')
 }
 function fight(){
  autoBattle.reset()
@@ -247,7 +247,7 @@ document.addEventListener('keydown',e=>{
  if(e.code==='Escape'&&!$('collection').open&&(! $('modal').open||phase!=='play')){
   e.preventDefault();if(!e.repeat){if($('systemBox').open)menuBack();else pauseGame()}return
  }
- if($('systemBox').open)return
+ if($('systemBox').open||$('modal').matches('.dialogue[open]'))return
  if($('cityMap').open){if(e.code==='KeyD'&&!e.repeat)mapTab('cards');return}
  if(e.code==='KeyD'&&!e.repeat){inspectDeck();return}
  if($('collection').open)return

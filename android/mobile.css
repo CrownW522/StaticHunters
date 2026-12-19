@@ -1,0 +1,30 @@
+*{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
+body{overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+button,input,select{touch-action:manipulation}
+#decode,#hand{touch-action:none}
+button:enabled:active{filter:brightness(1.28)}
+#displayMode,.keyHelp,#end small,#hand .card:not(.kept) kbd{display:none!important}
+#hand:empty:after{content:'手牌已用完 · 点击结束回合'}
+#hand .card:hover{transform:none}
+#hand .card:active{transform:translateY(-16px)}
+#talkNext,#talkBack,#skipScene,#talkMenu,#cityMap nav button,header button,#actions button,#autoToggle,#tempo{min-height:42px}
+#modal.dialogue .speechLine{font-size:clamp(20px,3.6vh,30px)}
+#systemBox:not(.titleScreen) button{min-height:42px}
+#modal:not(.dialogue),#cityMap,#systemBox:not(.titleScreen){overflow-y:auto}
+@media(min-aspect-ratio:2/1){
+ #cityMap{padding-block:1.4vh}
+ #cityMap #graph{min-height:260px}
+}
+
+.titleKeys{font-size:0}
+.titleKeys kbd{display:none}
+.titleKeys:after{content:"轻触选择　·　战斗中长按手牌可留牌";font-size:clamp(14px,2.5vh,22px);color:#c4daf0}
+#battlefield header{top:19px;height:58px}
+#battlefield header button{min-height:55px;min-width:68px;font-size:20px}
+#battlefield #money{top:61px}
+#autopilot{bottom:5px;width:258px;right:23px}
+#autopilot button{min-height:60px;font-size:21px}
+#battlefield #end.casing{bottom:65px;padding-block:20px;font-size:25px;width:238px;right:33px}
+#modal.reward .pin{min-height:38px;font-size:16px}
+#hand .card.kept kbd{font-size:0}
+#hand .card.kept kbd:after{content:'已留牌';font-size:17px}

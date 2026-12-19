@@ -176,7 +176,7 @@ const seaStops={
 function chapterStops(n){return n===2?seaStops:rainStops}
 function setChapter(n){chapter=n;stops=chapterStops(n);document.body.dataset.chapter=n}
 function chapterGate(note){
- runScreen('won','第二章　/　沉海','白夜的核心裂开了。妹妹的声音从海底传来。<br>「听见鲸歌了吗？还有一万个人，在下面等我们。」<br>'+note+'。保留牌组、支援和信用点，回满生命。')
+ runScreen('won','第二章　/　沉海','目标已锁定　/　海底歌剧院 · 潮母弥音<br>'+note+'。保留牌组、支援和信用点，回满生命。')
  choices(action('潜入沉海　▸',()=>{
   closeBox();setChapter(2);trail=[];events=shuffle([0,1,2,3,4]);hp=vitality();stage=0;elite=false;round=0
   openMap('每 3 回合，敌人攻击 +7。当回合命中 3 次即可破潮。')

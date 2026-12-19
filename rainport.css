@@ -96,6 +96,8 @@ button.card,#hand .card,.grid .card,.reward .grid .card{
 .card .illustration,#hand .illustration{position:absolute;top:8px;left:8px;width:172px;height:132px;clip-path:var(--cut)}
 .card em{top:0;left:1px;width:38px;height:40px;display:grid;place-items:center;z-index:1;background:none;box-shadow:none;color:var(--metal);text-shadow:0 2px #000;font-size:27px}
 .card label{top:149px;right:17px;padding:0;background:none;box-shadow:none;color:#654b61;font-size:15px}
+.card.crewCard label{top:113px;left:10px;right:auto;padding:2px 6px;color:#fff;background:#15152edf;font-size:14px}
+.card.crewCard b{font-size:18px;line-height:24px}
 .card .rarity{bottom:0;right:1px;padding:4px 8px 5px 13px;background:#161329f5;font-size:14px;clip-path:polygon(0 10px,10px 0,100% 0,100% 100%,0 100%);border-top:2px solid var(--metal)}
 .card b,#hand .card b{position:absolute;top:146px;left:17px;right:17px;margin:0;padding:0 0 4px;font-size:20px;border-bottom:2px solid #bda18f;color:var(--ink);white-space:nowrap}
 .card p,#hand .card p,.grid .card p{min-height:0;position:absolute;top:180px;left:17px;right:17px;margin:0;white-space:pre-line;font:16px/1.23 Pixel;color:var(--ink);letter-spacing:-.5px}
@@ -144,7 +146,7 @@ dialog button:not(.card,.wrapper,.stop,.identity){clip-path:var(--cut)}
 .sprite,#rival[data-enemy="0"]{aspect-ratio:550/680;background:url(pixel/rainport/cast.png) 0 55%/279.2727% auto no-repeat}
 .sprite{animation:breathe 3s steps(5,end) infinite alternate;transform-origin:center bottom}
 @keyframes breathe{to{scale:1.008 .992}}
-body[data-hero="1"] #ally, .identity[data-hero="1"] .sprite,.sprite.koi{background-position:53% 55%;clip-path:inset(0 8%)}
+body[data-hero="1"] #ally, .identity[data-hero="1"] .sprite,.sprite.koi{background:url(pixel/sequence/aoi.png) left bottom/429% auto no-repeat;clip-path:inset(0 10% 0 0);background-position-x:-3.8%}
 #ally,#rival[data-enemy="0"]{height:min(65%,455px);bottom:8%}
 #ally:before,#rival:before{content:'';position:absolute;left:20%;bottom:2%;width:60%;height:4%;background:#180e3080;border-radius:50%;z-index:-1}
 #rival[data-enemy="0"]{background-size:307.2% auto;background-position:100% 55%;aspect-ratio:500/680}

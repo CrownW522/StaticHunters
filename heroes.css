@@ -10,7 +10,9 @@ body[data-hero="1"],.koi,.identity[data-hero="1"]{--player:url(pixel/hero1-0.png
 .identity[aria-pressed=true]:after{content:'✓ 已选择';position:absolute;right:0;top:0;padding:7px 18px;background:var(--tint);color:var(--ink);font-size:15px}
 .identity .portrait{width:100%;height:clamp(170px,35vh,420px);background:linear-gradient(#16154288,transparent),var(--sky) 20% center/auto 100%;position:relative;border-bottom:3px solid var(--ink)}
 .identity[data-hero="1"] .portrait{background-position:75% center}
-.portrait .sprite{height:93%;margin:0 auto;filter:drop-shadow(0 5px #110e2caa)}
+.portrait .pilotArt{position:absolute;height:148%;top:2%;left:39%;transform:translateX(-50%);filter:drop-shadow(0 2px 6px #110e2c99)}
+.portrait .sprite{position:absolute;height:47%;right:3%;bottom:4%;filter:drop-shadow(0 5px #110e2caa)}
+.identity .portrait{overflow:hidden}
 .portrait small{position:absolute;bottom:0;left:0;background:var(--ink);padding:7px 15px;color:var(--tint)}
 .identity .bio{padding:1.7vh 1.6vw;width:100%}
 .bio h3{font-size:clamp(23px,3.6vh,36px);margin:0 0 1vh;color:white}

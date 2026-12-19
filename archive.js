@@ -28,7 +28,7 @@ function rememberRun(s){
  if(!t.total&&s.phase!=='lost'&&s.phase!=='play')return
  const key=recordPrefix+t.id
  // A reload, checkpoint or NG+ updates the same entry.
- const row={hero:s.heroId,cycle:s.cycle,chapter:s.chapter,lost:s.phase==='lost',clear:s.phase==='won'&&s.chapter===2,
+ const row={hero:s.heroId,cycle:s.cycle,chapter:s.chapter,lost:s.phase==='lost',clear:(s.phase==='won'||s.phase==='finalTalk')&&s.chapter===2,
   total:t.total,best:t.best,peak:t.peak,combo:t.combo,wins:t.wins}
  const old=JSON.parse(localStorage.getItem(key)||'null')
  if(old&&Object.keys(row).every(k=>row[k]===old[k]))return

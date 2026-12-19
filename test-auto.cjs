@@ -10,7 +10,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
   await p.addInitScript(()=>{let seed=43;Math.random=()=>((seed=seed*16807%2147483647)/2147483647)})
   await p.goto(require('url').pathToFileURL(process.cwd()+'/dist/index.html').href)
   const snap=name=>p.screenshot({path:'build/'+name+'.png'})
-  await click('#newGame');await click('#confirmHero')
+  await click('#newGame');await click('#confirmHero');await click('#skipScene')
   for(let i=0;i<3;i++){await click('#decode');await click('#collect')}
   await click('[data-tab=cards]')
   await click('#tacticPanel button:nth-of-type(2)')
