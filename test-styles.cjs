@@ -15,7 +15,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
   })
   await p.addInitScript(()=>addEventListener('DOMContentLoaded',()=>{prefs.auto=false})) // manual controls
   await p.goto(require('url').pathToFileURL(process.cwd()+'/dist/index.html').href)
-  await p.click('#newGame');await p.click('#skipTraining')
+  await p.evaluate(()=>{slotTraining=data=>data?.training||{level:finalLesson,deaths:finalLesson,seen:true};})
+  await p.click('#newGame');
   await p.selectOption('#startSchool select','0')
   await ev(()=>{prefs.volume=prefs.music=0;prefs.reduced=true;applyPrefs()})
   await shot('schoolHero')

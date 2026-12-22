@@ -17,7 +17,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
   }
   await p.addInitScript(()=>addEventListener('DOMContentLoaded',()=>{prefs.auto=false})) // manual controls
   await p.goto(require('url').pathToFileURL(process.cwd()+'/dist/index.html').href)
-  await ev(()=>{prefs.reduced=true;prefs.music=prefs.volume=0;applyPrefs();newGame(1);$('skipTraining').click();$('confirmHero').click();$('skipScene').click()})
+  await p.evaluate(()=>{slotTraining=data=>data?.training||{level:finalLesson,deaths:finalLesson,seen:true};})
+  await ev(()=>{prefs.reduced=true;prefs.music=prefs.volume=0;applyPrefs();newGame(1);$('confirmHero').click();$('skipScene').click()})
   await click('#decode')
   assert(await ev(()=>grade[pendingPack().ids[4]]>=1))
   await click('#reroll')

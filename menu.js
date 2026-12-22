@@ -12,7 +12,7 @@ function warning(msg){
  $('saveWarning').hidden=!msg;$('saveWarning').textContent=msg
 }
 function snapshot(){
- return {version:2,training,kit,flow,focusSchool,tally,armor,secondShell,fracture,profiles,chapter,crew,squad,assisted,hits,coils,heroId,starterCount,skillUsed,phase,hp,deck,stage,hull,max,round,ap,shield,marked,power,coat,hand,draw,discard,ending,
+ return {version:3,training,kit,flow,focusSchool,tally,armor,secondShell,fracture,profiles,chapter,crew,squad,assisted,hits,coils,heroId,starterCount,skillUsed,phase,hp,deck,stage,hull,max,round,ap,shield,marked,power,coat,hand,draw,discard,ending,
   credits,cycle,elite,events,stock,packs,removed,receipt,chain,bonusRoll,historyIds,reserve,loadout,trail,selected,mapNotice,
   activeEvent,currentTab,victoryNote,dialogueLine:['prologue','towerTalk','finalTalk'].includes(phase)?dialogueLine:null,tip:$('tip').textContent,pack:phase==='reward'?pendingPack():null}
 }
@@ -33,7 +33,7 @@ function readSlot(i){
   const raw=localStorage.getItem(slotKey(i))
   if(!raw)return null
   const s=JSON.parse(raw)
-  if(s.version!==2)return null
+  if(s.version!==3)return null
   if(!s.kit||!s.tally||!Object.hasOwn(phases,s.phase)||!Array.isArray(s.deck)||!s.trail?.every(id=>Object.hasOwn(chapterStops(s.chapter),id))||!s.hand?.every(n=>cards[n])||s.phase==='reward'&&!s.pack)throw Error()
   return s
  }catch{return {broken:true}}
@@ -57,7 +57,7 @@ function newGame(i){
 }
 function resumeSlot(i){
  const s=readSlot(i)
- if(!s||s.broken||s.phase==='lost')return
+ if(!s||s.broken)return
  restoring=true
  try{
   clearScreens();slot=i;training=slotTraining(s);kit=s.kit;tally=s.tally
@@ -75,6 +75,7 @@ function resumeSlot(i){
   document.body.classList.toggle('preparing',!round)
   if(round)render(s.tip);else $('tip').textContent=s.tip
   switch(phase){
+   case 'lost':showInheritance();break
    case 'map':openMap(mapNotice);selected=s.selected;mapTab(s.currentTab||'path');break
    case 'rest':restStop();break
    case 'shop':shop();break
@@ -122,7 +123,7 @@ function home(){
  begin.id='newGame';area.append(begin,album,board,action('存档管理',()=>manageSlots()),action('游戏设置',()=>settings(home)))
  $('titleTools').append(action('操作指南',()=>guide(home)))
  if(window.chrome?.webview)$('titleTools').append(action('退出游戏',()=>chrome.webview.postMessage('exit')))
- $('lastRun').textContent=latest?'存档 0'+latest.i+'　 /　'+summary(latest.data,'\n'):retry?'存档 0'+retry.i+'　 /　重新潜入会保留已解锁的功能。':'游戏进度自动保存在本机'
+ $('lastRun').textContent=latest?'存档 0'+latest.i+'　 /　'+summary(latest.data,'\n'):retry?'存档 0'+retry.i+'　 /　已继承 '+retry.data.training.deaths+' 次阵亡结算。':'游戏进度自动保存在本机'
  systemBox.showModal()
  const best=records()[0]
  titleSequence(area)
@@ -143,11 +144,11 @@ function manageSlots(overwrite=false){
   const h=document.createElement('b');h.textContent='0'+i+'　'+summary(data);row.append(h)
   if(data&&!data.broken){
    const time=document.createElement('p')
-   time.textContent=new Date(data.time).toLocaleString('zh-CN')+'　 ·　 出战 '+data.deck.length+' 张　 ·　 ₵ '+data.credits+(slotTraining(data).level===finalLesson?'　 ·　 晶核 '+(data.profiles?.[data.heroId]?.cores||0):'')
+   time.textContent=new Date(data.time).toLocaleString('zh-CN')+'　 ·　 出战 '+data.deck.length+' 张　 ·　 ₵ '+data.credits+(slotTraining(data).deaths?'　 ·　 晶核 '+(data.profiles?.[data.heroId]?.cores||0):'')
    row.append(time)
-   if(!overwrite&&data.phase!=='lost')row.append(action('读取',()=>resumeSlot(i)))
+   if(!overwrite)row.append(action(data.phase==='lost'?'查看结算':'读取',()=>resumeSlot(i)))
   }
-  row.append(action(data?'覆盖新开':'新建游戏',()=>data?confirmMenu('覆盖存档 0'+i,'替换当前行进进度，保留两位主角的晶核和永久改造。',()=>newGame(i),back):newGame(i)))
+  row.append(action(data?'覆盖新开':'新建游戏',()=>data?confirmMenu('覆盖存档 0'+i,'主动重开不会结算晶核。保留已解锁内容、晶核与改造。',()=>newGame(i),back):newGame(i)))
   if(data&&!overwrite)row.append(action('删除',()=>confirmMenu('删除存档 0'+i,'同时删除两位主角的永久改造，无法撤销。',()=>{try{localStorage.removeItem(slotKey(i));back()}catch{warning('删除失败。')}},back),false,'danger'))
   area.append(row)
  }
@@ -162,11 +163,12 @@ function pauseGame(){
 }
 function guide(back){
  const area=panelMenu('操作指南',back)
+ const inheritance='<p>同一存档内，阵亡解锁被动、葵、永久改造、工坊、支援和遗物。晶核只在阵亡时结算，主动重开无奖励。</p>'
  if(slot&&!unlocked('grow')){
-  area.innerHTML='<p>点击卡包或横划封口。启程补给放入备用区，初始牌组可直接出战。</p><p>地图上点击发亮的地点，再点出发。点「指引」可复习已开放的功能。</p><p>默认自动出牌，地图的卡牌配置可调整策略。空格暂停，按 A 切换手动。'+hero().hint+'</p><p>右键保留一张手牌，空格结束回合。护盾抵挡伤害，受击后清空。</p><p>D 查看牌组　 Esc 返回　 F11 全屏</p>'
+  area.innerHTML=inheritance+'<p>点击卡包或横划封口。启程补给放入备用区，初始牌组可直接出战。</p><p>地图上点击发亮的地点，再点出发。点「指引」可复习已开放的功能。</p><p>默认自动出牌，地图的卡牌配置可调整策略。空格暂停，按 A 切换手动。'+hero().hint+'</p><p>右键保留一张手牌，空格结束回合。护盾抵挡伤害，受击后清空。</p><p>D 查看牌组　 Esc 返回　 F11 全屏</p>'
   area.append(action('返回',back));return
  }
- area.innerHTML='<p>默认自动战斗。地图的卡牌配置可调整策略。空格暂停，A 切换自动或手动。手动时 Q 使用职业技能，每场战斗一次。点击手牌或按数字 1–5 出牌。右键保留一张牌，空格结束回合，补至 5 张。护盾在受击后清空，冻壁可保留余盾。</p><p>信标、链电鞭或诱导雷施加标记，脉冲、天坠、蜂群弹或断电引爆。连续打出三种不同类型可触发三相共鸣，每战首次共鸣奖励一次重抽。</p><p>胜利后点击或横划开包。地图的工坊可选取遗物并消耗零件升级卡牌，分支本局不可更改。敌人特技和应对条件显示在战场右下角。每次命中使本回合下一击倍率加 0.2，最高 ×2，两位支援的倍率再相乘。装甲先吸收伤害，破甲当回合敌人攻击 −4。首领半血重装一次。每名支援每回合首次触发时追击一次，追击计入连击，合奏可额外召回全队。第二章每 3 回合，命中 3 次可消除潮汐加伤。失败结束本局。存档管理中覆盖新开可继承同槽同角色的晶核与改造。</p><p>D　牌组　　 Esc　菜单或返回　　 F11　全屏</p>'
+ area.innerHTML=inheritance+'<p>默认自动战斗。地图的卡牌配置可调整策略。空格暂停，A 切换自动或手动。手动时 Q 使用职业技能，每场战斗一次。点击手牌或按数字 1–5 出牌。右键保留一张牌，空格结束回合，补至 5 张。护盾在受击后清空，冻壁可保留余盾。</p><p>信标、链电鞭或诱导雷施加标记，脉冲、天坠、蜂群弹或断电引爆。连续打出三种不同类型可触发三相共鸣，每战首次共鸣奖励一次重抽。</p><p>胜利后点击或横划开包。地图的工坊可选取遗物并消耗零件升级卡牌，分支本局不可更改。敌人特技和应对条件显示在战场右下角。每次命中使本回合下一击倍率加 0.2，最高 ×2，两位支援的倍率再相乘。装甲先吸收伤害，破甲当回合敌人攻击 −4。首领半血重装一次。每名支援每回合首次触发时追击一次，追击计入连击，合奏可额外召回全队。第二章每 3 回合，命中 3 次可消除潮汐加伤。失败结束本局。存档管理中覆盖新开可继承同槽同角色的晶核与改造。</p><p>D　牌组　　 Esc　菜单或返回　　 F11　全屏</p>'
  area.append(action('返回',back))
 }
 function applyPrefs(){

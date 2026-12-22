@@ -7,9 +7,9 @@ const {chromium}=require('playwright')
   await p.goto(require('url').pathToFileURL(process.cwd()+'/index.html').href)
   const rows=await p.evaluate(([count,onlyHero])=>{
    prefs.reduced=true;prefs.volume=prefs.music=0
-   newGame(1);$('skipTraining').click();$('confirmHero').click();closeBox();slot=0
+   newGame(1);$('confirmHero').click();closeBox();slot=0
    render=showChain=show=()=>{}
-   finish=()=>phase='won'
+   settleDeath=()=>phase='lost';finish=()=>phase='won'
    effects.fire=effects.spend=effects.dealCards=()=>{}
    const results=[]
    for(const [c,k,danger] of [[1,0],[1,1],[1,2],[1,2,true],[1,3],[2,0],[2,1],[2,2],[2,2,true],[2,3]]){
@@ -20,7 +20,7 @@ const {chromium}=require('playwright')
       Math.random=()=>((seed=seed*16807%2147483647)/2147483647)
       setChapter(c);heroId=onlyHero??i%2;hp=vitality();stage=k;elite=!!danger
       const intro=c===1&&k===0
-      training=intro?slotTraining(null):freeTraining()
+      training=intro?slotTraining(null):({level:finalLesson,deaths:finalLesson,seen:true})
       kit=newKit();tally=freshTally();crew={};squad=[];loadout=intro?[]:[0,1]
       if(!intro)recruit(heroId?8:3)
       deck=hero().deck.slice();reserve=[]

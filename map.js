@@ -31,14 +31,15 @@ function eventStop(){randomEvent('收到一段失真的录音。')}
 function shopStop(){openShop('欢迎光临')}
 function restStop(){
  const repair=Math.min(12,vitality()-hp)
- runScreen('rest','休整站　/　分配电力','剩余电力只够运行一台设备。当前生命 '+hp+' / '+vitality()+'。'+(unlocked('bench')?'现有零件 '+kit.parts+' 枚。':'零件可在下一站的工坊升级卡牌。'))
+ runScreen('rest','休整站　/　分配电力','剩余电力只够运行一台设备。当前生命 '+hp+' / '+vitality()+'。'+(unlocked('bench')?'现有零件 '+kit.parts+' 枚。':'可回收设备换取信用点。'))
  choices(action('治疗　+'+repair+' 生命',()=>{heal(12);openMap('休整结束 · 恢复 '+repair+' 生命')},!repair,repair?'primary':''),
-  action('拆解设备　+1 零件',()=>{kit.parts++;openMap('获得 1 枚零件，可在工坊升级卡牌。')},false,repair?'':'primary'))
+  !unlocked('bench')?action('回收设备　+₵ 20',()=>{credits+=20;openMap('设备回收 · +₵ 20')},false,repair?'':'primary'):action('拆解设备　+1 零件',()=>{kit.parts++;openMap('获得 1 枚零件，可在工坊升级卡牌。')},false,repair?'':'primary'))
 }
+function routeNote(node){return node[3]==='✚'&&!unlocked('bench')?'恢复 12 生命，或回收设备换取 20 信用点。':node[4]}
 function routes(){return trail.length?stops[trail.at(-1)][5]:['roof']}
 function openMap(note){
  if($('modal').open)closeBox()
- phase='map';mapNotice=note;selected=null;advanceTraining()
+ phase='map';mapNotice=note;selected=null
  $('preview').replaceChildren()
  const box=$('cityMap')
  box.oncancel=e=>e.preventDefault()
@@ -46,7 +47,7 @@ function openMap(note){
  box.showModal();mapTab('path')
 }
 function mapTab(tab){
- if(!unlocked(tab)||tab==='relics')tab='path'
+ if(!unlocked(tab)||tab==='relics'||tab==='aoi')tab='path'
  if(tab!==currentTab){cardFilter=deckSchool=-1;undoBuild=null}
  currentTab=tab;queueMicrotask(checkpoint)
  const box=$('cityMap'),page=$('mapPage')
@@ -56,7 +57,7 @@ function mapTab(tab){
   ['bench','工坊　'+(kit.claims?'遗物 ×'+kit.claims:'零件 ×'+kit.parts)],['crew','角色支援　'+squad.length+' / 2']]
  const nav=box.querySelector('nav')
  nav.replaceChildren()
- if(!training.free){
+ {
   const order=['path','cards',...lessons.slice(1).map(item=>item.key)]
   tabs.sort(([a],[b])=>order.indexOf(a)-order.indexOf(b))
  }
@@ -70,7 +71,7 @@ function mapTab(tab){
   if(key==='bench'&&kit.claims)button.classList.add('unclaimed')
   nav.append(button)
  }
- if(!training.free)nav.append(action('指引',fieldGuide,false,'reviewLesson'))
+ nav.append(action('指引',fieldGuide,false,'reviewLesson'))
  box.dataset.view=tab
  page.replaceChildren()
  if(tab==='path')drawRoute()
@@ -100,13 +101,13 @@ function drawRoute(){
   }
   const reachable=available.includes(id),here=current===id,passed=trail.includes(id)
   const b=action('',()=>{if(reachable){selected=id;drawRoute()}},!reachable,'stop '+(here?'here':passed?'passed':reachable?'next':'')+(id===selected?' chosen':''))
-  b.dataset.stop=id;b.style.left=x(node)+'%';b.style.top=y+'%';b.title=desc
+  b.dataset.stop=id;b.style.left=x(node)+'%';b.style.top=y+'%';b.title=routeNote(node)
   const badge=id==='boss'?6:['⚔','₵','✚','?','♛','✦'].indexOf(glyph)
   b.innerHTML='<i><img src="pixel/node'+badge+'.png" alt=""></i><span>'+(passed&&!here?'✓ ':'')+name+'</span>'
   graph.append(b)
  }
  const text=document.createElement('div')
- text.innerHTML=selected?'<b>'+stops[selected][2]+routeRisk(selected)+'</b><p>'+stops[selected][4]+'</p>':'<b>选择下一站</b><p>点击亮起的节点查看详情，出发后无法折返。</p>'
+ text.innerHTML=selected?'<b>'+stops[selected][2]+routeRisk(selected)+'</b><p>'+routeNote(stops[selected])+'</p>':'<b>选择下一站</b><p>点击亮起的节点查看详情，出发后无法折返。</p>'
  const list=document.createElement('div')
  if(unlocked('relics')&&kit.claims)list.append(action('选取遗物',()=>{kit.section='relics';mapTab('bench')},false,'claimBtn'))
  if(unlocked('skills'))list.append(action(loadout.length?loadout.map(i=>talents[i][0]).join(' · '):'配置被动技能',()=>mapTab('skills')))
@@ -136,7 +137,7 @@ function manageCards(){
   const b=action(g<0?'全部稀有度':tiers[g],()=>{cardFilter=g;mapTab('cards')},false,g===cardFilter?'chosen':'')
   b.style.setProperty('--tier',tierColors[g]||'#ffeac3');filter.append(b)
  }
- const bar=document.createElement('div');bar.id='buildTools';bar.append(filter);if(unlocked('crew'))bar.append(schoolTools());$('mapPage').append(bar)
+ const bar=document.createElement('div');bar.id='buildTools';bar.append(filter);bar.append(schoolTools());$('mapPage').append(bar)
  const columns=document.createElement('div');columns.className='columns'
  for(const [title,from,to] of [['出战牌组',deck,reserve],['备用区',reserve,deck]]){
   const panel=document.createElement('div')
@@ -155,7 +156,7 @@ function manageCards(){
    b.classList.add('hardware');b.dataset.card=id;b.style.setProperty("--tier",tierColors[grade[id]])
    b.innerHTML='<div class="illustration"></div><div><b>'+name+' ×'+from.filter(n=>n===id).length+'</b>　'+rarity(id)+'　'+types[type]+' · '+cost+' 费'+(id>=30?' · '+schools[schoolOf(id)].name:'')+'<p>'+desc+(kit.mods[id]?'<br><em>'+describeMod(id)+'</em>':'')+'</p></div><strong>'+(from===deck?'→':fitsDeck(id)?'←':'满')+'</strong>'
    b.firstChild.innerHTML='<span class="starRank">★'+cardStars(id)+'</span>'
-   if(unlocked('crew'))b.children[1].append(deckOdds(id,from===deck))
+   b.children[1].append(deckOdds(id,from===deck))
    illustrate(b.firstChild,id);panel.append(b)
   }
   if(from.length&&panel.children.length===1)panel.insertAdjacentHTML('beforeend','<p>当前筛选下没有卡牌</p>')

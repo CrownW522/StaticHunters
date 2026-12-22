@@ -11,18 +11,19 @@ const {chromium}=require('playwright')
    newGame(1);$('confirmHero').click();closeBox();slot=0
    render=show=showChain=()=>{}
    effects.fire=effects.dealCards=effects.spend=()=>{}
-   finish=()=>phase='won'
+   settleDeath=()=>phase='lost';finish=()=>phase='won'
+   const setupLevel=()=>({level:finalLesson,deaths:finalLesson,seen:true})
    const out=[]
    for(const plan of ['random','basic','prepared'])for(const red of [false,true])for(const id of [0,1]){
     const rows=Array.from({length:4},()=>({start:0,win:0,arrive:0,leave:0,early:0}))
     for(let i=0;i<count;i++){
      heroId=id;crew={};squad=[];loadout=[];deck=hero().deck.slice();reserve=[]
-     hp=vitality();kit=newKit();tally=freshTally();training=slotTraining(null)
+     hp=vitality();kit=newKit();tally=freshTally();training=setupLevel()
      for(let k=0;k<4;k++){
       let seed=31073+i*2387+k*582283
       Math.random=()=>((seed=seed*16807%2147483647)/2147483647)
-      if(k===1){
-       training=freeTraining();recruit(id?8:3)
+      if(k===0){
+       recruit(id?8:3)
        if(plan!=='random')loadout=[0]
        if(plan==='prepared'){
         loadout.push(1)

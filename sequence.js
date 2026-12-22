@@ -1,27 +1,3 @@
-// Face anchors in the transparent sheets let the group scale without stretching anyone.
-// Cards identify support characters. Position and depth are only for the rooftop.
-const rooftopCast=[
- // ID, asset, face X (% of scene), standing height, floor Y, face X (% of PNG)
- [3,   'crow',  42.5,47,  74, 64],
- [18,  'mio',   38.65,42,  78, 56],
- [19,  'yue',   83.4,53,  74, 56],
- [21,  'en',    94.4,45,  76, 50],
- [null,'zero',  58.7,70,  91, 54],
- [23,  'ran',   70.3,70,  90, 67],
- [8,   'aoi',   50.1,51,  74, 49],
- [22,  'su',    78,  43,  78, 44],
- [20,  'ritsu', 89,  44,  80, 46]
-]
-function titleCast(){
- return '<div class="rooftopCast">'+rooftopCast.map(([id,key,x,height,ground,anchor])=>{
-  const name=id===null?heroes[0].name:cards[id][0]
-  return `<div class="hunter" data-key="${key}" data-name="${name}" style="--x:${x}%;--scale:${height};--floor:${ground}%;--anchor:${anchor}%;z-index:${ground}">
-    <img src="pixel/portraits/${key}.png" alt="${name}" draggable="false">
-    <i aria-hidden="true"></i><span>${name}</span>
-   </div>`
- }).join('')+'</div>'
-}
-// The two gold lines are cut directly from the same foil artwork as the pack.
 function titleMark(){
  return `<h1 aria-label="Static Hunters · 信标猎手"><svg aria-hidden="true" viewBox="84 85 846 400">
  <defs>
@@ -51,7 +27,7 @@ function titleMark(){
  </svg></h1>`
 }
 function titleMarkup(){
- return `<div class="titleScene" aria-hidden="true">${titleCast()}<canvas id="evening" width="960" height="540"></canvas></div>
+ return `<div class="titleScene" aria-hidden="true"><canvas id="evening" width="960" height="540"></canvas></div>
  <div class="titleBody">
   ${titleMark()}
   <div id="titleActions"></div>
@@ -100,7 +76,7 @@ function titleSequence(area){
   ctx.globalAlpha=a;ctx.fillStyle=grad;ctx.fillRect(x-r,y-r,2*r,2*r)
  }
  let last=-99
- const x=w*.398,y=h*.101
+ const x=w*.23,y=h*.55
  function draw(time){
   if(!canvas.isConnected||!systemBox.open)return
   requestAnimationFrame(draw)
@@ -109,12 +85,7 @@ function titleSequence(area){
   if(effects.reduced())return
   const t=time/1000
   ctx.globalCompositeOperation='lighter'
-  // Coordinates on the 960 × 540 layer match the spire and its halo.
-  const pulse=(t%4)/4
-  glint(x,y,'#ff972f',.28+.45*Math.exp(-pulse*10),48)
-  ctx.globalAlpha=.55*(1-pulse)**2
-  ctx.beginPath();ctx.ellipse(x,h*.21,71+pulse*80,14+pulse*12,0,0,Math.PI*2)
-  ctx.strokeStyle='#ffd284';ctx.stroke()
+  glint(x,y,'#ff982f',.22+.1*Math.sin(t),65)
   for(let i=0;i<24;i++){
    const dx=260+(i*139%160),dy=223+(i*97%175)
    glint(dx,dy,i%2?'#ff9950':'#93e8ff',.25+.24*Math.sin(1.35*t+i),5)
@@ -128,10 +99,10 @@ function titleSequence(area){
    }
   }
   for(let i=0;i<38;i++){
-   const dx=w-(i*91+t*(7+i%6*4))%w,dy=h-(i*51+t*(8+i%5)+10*Math.sin(t+i))%h
+   const dx=w-(i*91+t*(7+i%6*4))%w,dy=(i*51+t*(18+i%5)+10*Math.sin(t+i)+h)%h
    if(dx<335)continue
    ctx.globalAlpha=.44+.35*Math.sin(i+2*t)
-   ctx.fillStyle=i%3?'#ffc278':'#74f8ff';ctx.fillRect(dx|0,dy|0,1+i%2,1+i%2)
+   ctx.fillStyle=i%3?'#ff9fb7':'#ffdfef';ctx.fillRect(dx|0,dy|0,3+i%3,2+i%2)
   }
  }
  requestAnimationFrame(draw)

@@ -10,10 +10,11 @@ const path=require('node:path')
   p.on('requestfailed',r=>errors.push(r.url()))
   await p.route('https://rainoff.local/**',r=>r.fulfill({path:path.join(process.cwd(),'dist',new URL(r.request().url()).pathname)}))
   await p.goto('https://rainoff.local/index.html')
+  await p.evaluate(()=>{slotTraining=data=>data?.training||{level:finalLesson,deaths:finalLesson,seen:true};})
   await p.evaluate(async()=>{
    const names=['zero','aoi','mio','ran','su','ritsu']
    for(const key of names){
-    await document.querySelector('.hunter[data-key="'+key+'"] img').decode()
+    const portrait=new Image();portrait.src='pixel/portraits/'+key+'.png';await portrait.decode()
     const img=new Image()
     img.src='pixel/hunters/'+key+'.png'
     await img.decode()

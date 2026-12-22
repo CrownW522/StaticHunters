@@ -170,10 +170,9 @@ function endTurn(){
  if(hp&&blocked&&counter&&retaliate(34,counter))return
  const held=flow.kept<0?[]:hand.splice(flow.kept,1)
  discard.push(...hand);hand=held
- if(!hp){render('信号丢失');phase='lost';show('连接中断',receipt+'<br>'+(unlocked('grow')?'记忆被雨水冲散了。重新潜入时，这个存档会保留两位主角各自的晶核和永久改造。':'重新潜入时保留已解锁的功能。'+hero().hint),scoreSummary()+'<button onclick="reviewBattle()">战斗复盘</button>'+restart);effects.result();return}
+ if(!hp){render('信号丢失');settleDeath(receipt);effects.result();return}
  deal(receipt+(held.length?'　·　保留 '+cards[held[0]][0]:'')+eventsText,carry)
 }
-const restart='<button class="primary" onclick="newGame(slot)">重新潜入</button>'
 function closeBox(){$('modal').close()}
 function show(title,body,actions){
  queueMicrotask(checkpoint);if(phase==='play'||phase==='lost')$('modal').className=''

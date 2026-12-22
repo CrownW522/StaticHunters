@@ -1,5 +1,4 @@
 /* The beacon takes the map legend's place, leaving the route clickable. */
-#startSchool #skipTraining{margin:0;padding:5px 12px;color:#91f1ed;font-size:.9em}
 #guideBar{display:flex;gap:1vw;margin:1.1vh 0;min-height:8.8vh;padding:.75vh 1.2vw;border-left:4px solid #ffbf60;box-shadow:inset 0 1px #797295,inset 0 -2px #594b70;background:linear-gradient(108deg,#3a2c48,#1a203b 58%,#1e2943);clip-path:var(--cut)}
 #guideBar>div:nth-child(2){flex:1}
 #guideBar b{font-size:clamp(15px,2.1vh,24px);letter-spacing:.08em}
@@ -33,3 +32,32 @@
 #systemBox:has(.fieldGuide) h2{font-size:clamp(20px,3vh,32px);margin:.6vh}
 #hand .card.signalTarget kbd:after{content:'　推荐'}
 
+
+#modal.inheritance{--u:clamp(14px,min(2.3vh,1.4vw),27px);width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;overflow:auto;background:#080e22;color:#eef4ff;text-align:left;font:var(--u)/1.4 Pixel,'Microsoft YaHei',sans-serif}
+.lostScene{min-height:100%;isolation:isolate;position:relative;overflow:hidden;display:flex;align-items:center;background:linear-gradient(90deg,#07051a48,#0c0e24de 40%,#090d20fa 75%),url(pixel/sequence/evening.png) center/cover}
+.lostScene>img{position:absolute;z-index:-1;left:-11%;top:4%;width:60%;height:135%;object-fit:contain;object-position:center top;filter:drop-shadow(0 0 2em #8f6ada88)}
+.lostScene:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#08081eab,transparent 25%),repeating-linear-gradient(transparent 0 3px,#06072112 3px 4px)}
+.lostData{box-sizing:border-box;margin-left:39%;width:56%;padding:1.2em 0}
+.lostCode{color:#ff96ac;letter-spacing:.11em;border-top:2px solid #cc5578;padding-top:.55em}
+#modal.inheritance h2{color:#fff;margin:.16em 0;line-height:1.25;font-size:2.5em;letter-spacing:.08em;text-shadow:3px 3px #942c64}
+.lostData h2 span{margin-left:1.2em;font-size:.47em;letter-spacing:.15em;color:#ff99a6;text-shadow:none}
+#modal.inheritance p{margin:.3em 0;font-size:1em;line-height:1.45;color:#bfc9e1}
+.lostStats,.milestones{display:flex;gap:.42em}
+.lostStats{margin:1em 0 .7em}
+.lostStats div{flex:1;border-left:3px solid #9279e0;background:#211f40cf;padding:.5em .8em;color:#bdc9e0}
+.lostStats b{display:block;color:white;font-size:1.45em}
+.corePay,.unlockLine{padding:.8em 1.15em;clip-path:polygon(0 0,calc(100% - 1em) 0,100% 1em,100% 100%,0 100%)}
+.corePay{display:flex;gap:1.4em;align-items:center;color:#ffd88e;border-left:4px solid;background:linear-gradient(105deg,#593645,#2c2336)}
+.corePay strong{font-size:2.05em;white-space:nowrap}
+.corePay b,.unlockLine b{font-size:1.25em}
+.unlockLine{background:linear-gradient(110deg,#11314a,#141b33);border-left:4px solid;color:#84fff3;margin:.7em 0}
+.milestones{margin:.8em 0}
+.milestones span{flex:1;padding:.3em;text-align:center;background:#10182d;border-top:3px solid #516181;color:#95a1be}
+.milestones span.lit{background:#184657;color:#98fff4;border-color:#6df0e5}
+#deathActions{display:flex;gap:.8em;margin-top:1em}
+#deathActions button{margin:0;flex:1;font-size:1.1em;min-height:46px;padding:.75em .4em}
+#deathActions button.primary{flex:1.6}
+@media(max-aspect-ratio:3/2){.lostData{margin-left:33%;width:64%}.lostScene>img{left:-14%}}
+@media(prefers-reduced-motion:no-preference){.corePay strong{animation:inheritPop .4s .25s backwards}@keyframes inheritPop{from{transform:scale(.65);opacity:0}}}
+
+#modal .payRule{display:block;color:#bac7df;font-size:.92em}

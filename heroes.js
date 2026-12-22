@@ -12,7 +12,7 @@ function rollCard(premium=false,school=-1){
  const x=Math.random()*100
  const t=premium?(x<35?0:x<72?1:x<92?2:3):(x<60?0:x<86?1:x<97?2:3)
  if(school>=0)return 30+4*school+t
- const candidates=unlocked('crew')?groups[t]:groups[t].filter(n=>!isCrew(n)&&n!==28)
+ const candidates=groups[t].filter(availableCard)
  return candidates[Math.floor(Math.random()*candidates.length)]
 }
 function fiveCards(premium=false,school=-1){
@@ -33,33 +33,14 @@ function chooseHero(i){
  hint.textContent=defaultHint
  choice.append(selectSchool(-1,'自由补给',k=>{
   focusSchool=k
-  hint.textContent=k<0?'每包 5 张，全卡池随机。':'每包前两张定向。'+schools[k].hint
+  hint.textContent=k<0?'每包 5 张，从已开放的卡牌中随机抽取。':'每包前两张定向。'+schools[k].hint
  }),hint)
  const data=readSlot(i),saved=data?.profiles||{},progress=slotTraining(data)
- let skip=progress.free
- const mode=action('',()=>{skip=!skip;updateMode()})
- mode.id='skipTraining'
- const description=systemBox.querySelector('p')
- function updateMode(){
-  description.textContent='每人携带 10 张牌，开局拆 3 包补给，每包 5 张。'
-  if(skip||progress.level===finalLesson){
-   choice.replaceChildren(picker,hint)
-   mode.textContent='切回新手引导'
-  }else{
-   focusSchool=-1;picker.value='-1';hint.textContent=defaultHint
-   choice.replaceChildren()
-   const info=document.createElement('span')
-   info.textContent=progress.level?'继续引导　·　保留已解锁的功能':'新手引导　·　先学出牌，随路线逐步开放新功能'
-   choice.append(info)
-   mode.textContent='跳过引导，全部开放'
-  }
-  if(progress.level<finalLesson)choice.append(mode)
- }
- const picker=choice.firstChild
- updateMode()
+ const next=lessons[progress.level+1]
+ systemBox.querySelector('p').textContent='每人携带 10 张牌，开局拆 3 包。'+(next?'下次阵亡解锁「'+next.label+'」。':'全部功能已继承。')
  $('roster').before(choice)
  let pick=0
- const confirm=action('',()=>{clearScreens();slot=i;lastData='';training=skip?freeTraining():progress;start(pick);checkpoint(true)},false,'primary')
+ const confirm=action('',()=>{clearScreens();slot=i;lastData='';training=progress;delete training.receipt;start(pick);checkpoint(true)},false,'primary')
  confirm.id='confirmHero'
  function select(index){
   pick=index;confirm.textContent='选择'+heroes[index].name+'　·　进入序章 ▸'
@@ -69,7 +50,12 @@ function chooseHero(i){
   const b=action('',()=>select(k),false,'identity')
   b.dataset.hero=k
   const list=[...new Set(h.deck)].map(n=>cards[n][0]+' ×'+h.deck.filter(v=>v===n).length)
-  b.innerHTML=`<div class="portrait"><img class="pilotArt" src="pixel/portraits/${k?'aoi':'zero'}.png" alt="${h.name}"><i class="sprite"></i><small>0`+(k+1)+'　/　'+h.style+(saved[k]&&progress.level===finalLesson?' · 改造 '+saved[k].levels.reduce((a,b)=>a+b,0)+' 级':'')+'</small></div><div class="bio"><h3>'+h.name+'　<em>'+h.job+'</em></h3><b>'+h.skill+'　·　Q</b><p>'+h.effect+'每场限用一次，不耗行动点。</p><div class="kit">'+list.map(s=>'<span>'+s+'</span>').join('')+'</div></div>'
+  b.innerHTML=`<div class="portrait"><img class="pilotArt" src="pixel/portraits/${k?'aoi':'zero'}.png" alt="${h.name}"><i class="sprite"></i><small>0`+(k+1)+'　/　'+h.style+(saved[k]&&unlocked('grow',progress)?' · 改造 '+saved[k].levels.reduce((a,b)=>a+b,0)+' 级':'')+'</small></div><div class="bio"><h3>'+h.name+'　<em>'+h.job+'</em></h3><b>'+h.skill+'　·　Q</b><p>'+h.effect+'每场限用一次，不耗行动点。</p><div class="kit">'+list.map(s=>'<span>'+s+'</span>').join('')+'</div></div>'
+  if(k===1&&!unlocked('aoi',progress)){
+   b.disabled=true
+   b.querySelector('.portrait small').textContent='锁定　/　累计阵亡 2 次后加入'
+   b.querySelector('.bio h3 em').textContent='机甲工程师　'+progress.deaths+' / 2'
+  }
   $('roster').append(b)
  })
  $('heroActions').append(action('返回主菜单',home),confirm)
@@ -83,9 +69,9 @@ function collectStarter(){
  if(starterCount<3){starterPack();return}
  if(unlocked('relics'))earnRelic()
  openMap(unlocked('relics')?'补给已收下。工坊可选 1 件遗物，并升级 1 种卡牌。':'补给已收下。点击雨港天台，准备首战。')
- if(training.free)mapTab('cards')
+ if(!training.deaths||training.level===finalLesson)mapTab('cards')
 }
-function collectShop(){receipt='已收下补给，角色已进入支援栏';shop()}
+function collectShop(){receipt=unlocked('crew')?'已收下补给，角色已进入支援栏':'补给已放入备用区';shop()}
 function useSkill(){
  if(phase!=='play'||skillUsed||document.querySelector('dialog[open]'))return
  skillUsed=true

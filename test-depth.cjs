@@ -8,6 +8,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
  p.setDefaultTimeout(6500)
  await p.addInitScript(()=>addEventListener('DOMContentLoaded',()=>{prefs.auto=false})) // manual controls
  await p.goto(require('url').pathToFileURL(process.cwd()+'/dist/index.html').href)
+  await p.evaluate(()=>{slotTraining=data=>data?.training||{level:finalLesson,deaths:finalLesson,seen:true};})
  const ev=fn=>p.evaluate(fn),click=q=>p.locator(q).first().click()
  const snap=async(name,delay=250)=>{await p.waitForTimeout(delay);await p.screenshot({path:'build/'+name+'.png'})}
  const reload=async()=>{
@@ -16,12 +17,12 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
   assert.equal(await ev(()=>JSON.stringify(snapshot())),s)
  }
  const go=async id=>{await click('[data-stop='+id+']');await click('#travel .primary')}
- await click('#newGame');await click('#skipTraining');await click('#confirmHero');await click('#skipScene')
+ await click('#newGame');await click('#confirmHero');await click('#skipScene')
  await ev(()=>{prefs.volume=0;applyPrefs();draft('启程补给 1 / 3','全部收入备用区',[12,15,18,20,17],5,collectStarter,0,pool,null,'starter')})
  await click('#decode');await p.waitForSelector('#collect')
  await snap('tide-loot',1360);await click('#collect')
  for(let i=0;i<2;i++){await click('#decode');await click('#collect')}
- await click('#cityMap nav button:last-child');await snap('support')
+ await click('[data-tab=crew]');await snap('support')
  assert(await ev(()=>Object.keys(crew).length>=3&&squad.length===2&&![...deck,...reserve].some(isCrew)))
  await click('[data-crew="3"]');await click('[data-crew="20"]');await reload()
  await ev(()=>{document.getElementById('cityMap').close();enter(3);armor=0;secondShell=false;hull=1;hand=[0];render('');play(0)})

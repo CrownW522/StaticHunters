@@ -36,7 +36,7 @@ function upgrade(i){
 }
 function workshop(){
  const data=growth()
- configHead('战胜普通敌人、精英、首领分别获得 1、2、3 枚晶核。安装后永久生效，同一存档内两位主角各自保留成长。')
+ configHead('晶核仅在阵亡结算时获得。安装后永久生效，同一存档内两位主角各自保留成长。')
  const grid=document.createElement('div');grid.id='implants'
  const header=document.createElement('div');header.className='sockets'
  header.innerHTML='<div class="filled">'+hero().name+'　生命 '+hp+' / '+vitality()+'</div><div class="filled">◆ 晶核　'+data.cores+'</div>'
@@ -57,7 +57,7 @@ function workshop(){
 // rebuild armor once, including halfway through a multi-hit card.
 let armor=0,fracture=false,secondShell=false
 function startArmor(){
- armor=!unlocked('crew')&&chapter===1&&!stage?40:(elite?100:[76,86,98,102][stage])+(chapter===2?24:0)
+ armor=!training.deaths&&chapter===1&&!stage?40:(elite?100:[76,86,98,102][stage])+(chapter===2?24:0)
  secondShell=stage===3
 }
 function planImpact(strikes){
@@ -103,4 +103,3 @@ function armorReadout(value){
  el.title='装甲存在时，第一章重击轮无缓冲，其他轮次前三回合每回合超过 24 点的伤害依次减免 70%、45%、20%。腐蚀和反击不减免。'
  el.classList.toggle('cracked',fracture)
 }
-

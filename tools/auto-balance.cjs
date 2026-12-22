@@ -10,17 +10,18 @@ const {chromium}=require('playwright')
    newGame(1);$('confirmHero').click();closeBox();slot=0
    render=show=showChain=()=>{}
    effects.fire=effects.dealCards=effects.spend=()=>{}
-   finish=()=>phase='won'
+   settleDeath=()=>phase='lost';finish=()=>phase='won'
+   const setupLevel=()=>({level:finalLesson,deaths:finalLesson,seen:true})
    const out=[]
    for(const setup of [0,1,2])for(const id of [0,1]){
     const rows=Array.from({length:8},()=>({wins:0,turns:0,hp:0,actions:0}))
     for(let i=0;i<count;i++){
      heroId=id;crew={};squad=[];loadout=[];deck=hero().deck.slice();reserve=[]
-     hp=vitality();kit=newKit();tally=freshTally();training=slotTraining(null)
+     hp=vitality();kit=newKit();tally=freshTally();training=setupLevel()
      for(let k=0;k<8;k++){
       let seed=31073+i*2387+k*582283
       Math.random=()=>((seed=seed*16807%2147483647)/2147483647)
-      if(k===1){training=freeTraining();recruit(id?8:3);if(setup)loadout=[0]}
+      if(k===0){recruit(id?8:3);if(setup)loadout=[0]}
       if(k===2&&setup===2){
        loadout.push(1)
        kit.mods=id?{2:'wall',6:'punch'}:{0:'punch',2:'wall'}

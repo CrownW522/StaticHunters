@@ -1,11 +1,11 @@
 let credits,cycle,elite,events,stock,packs,removed,receipt
 const encounters=[
  {name:'巡游眼',area:'雨港天台',life:160,hits:[4,5,4],hint:'妹妹的记忆还在塔里。先打出追踪信标，再用脉冲。'},
- {name:'双生镜',area:'地下车站',life:215,hits:[5,4,6],hint:'双生镜每三回合发动一次合击。'},
- {name:'守桥机',area:'高架桥',life:275,hits:[6,5,5],hint:'穿过高架桥，选择最后的补给路线。'},
- {name:'主脑 · 白夜',area:'核心塔 / BOSS',life:420,hits:[6,7,5,7],hint:'「城里每个人的梦都归我。」半血后立即狂暴，攻击 +4。'}
+ {name:'双生镜',area:'地下车站',life:215,hits:[6,5,7],hint:'双生镜每三回合发动一次合击。'},
+ {name:'守桥机',area:'高架桥',life:275,hits:[8,7,7],hint:'穿过高架桥，选择最后的补给路线。'},
+ {name:'主脑 · 白夜',area:'核心塔 / BOSS',life:420,hits:[9,10,8,10],hint:'「城里每个人的梦都归我。」半血后立即狂暴，攻击 +4。'}
 ]
-const warden={name:'精英 · 赤冠',area:'禁区 / 精英',life:325,hits:[6,6,5],hint:'非重击回合可能少 1 点行动，前一轮打出 3 击可避免。'}
+const warden={name:'精英 · 赤冠',area:'禁区 / 精英',life:325,hits:[8,8,7],hint:'非重击回合可能少 1 点行动，前一轮打出 3 击可避免。'}
 function foe(){return chapter===2?(elite?deepElite:deepFoes[stage]):elite?warden:encounters[stage]}
 function angry(life=hull){return stage===3&&life<=max/2}
 function beginCity(){
@@ -52,11 +52,10 @@ function finish(){
  const parts=elite||stage===3?2:1
  if(unlocked('bench'))kit.parts+=parts
  if(parts===2&&unlocked('relics'))earnRelic()
- const cores=stage===3?3:elite?2:1
- growth().cores+=cores;heal(stat(3))
+ heal(stat(3))
  if(equipped(4))heal(4)
  credits+=gain
- draft(foe().name+' 已击败 · +₵ '+gain+(unlocked('grow')?'　◆ +'+cores:'')+(unlocked('bench')?'　零件 +'+parts:'')+'　积分 +'+tally.battle,elite?'精英掉落　五选二':'抽取战利品　五选一',fiveCards(elite),elite?2:1,afterDraft,15)
+ draft(foe().name+' 已击败 · +₵ '+gain+(unlocked('bench')?'　零件 +'+parts:'')+'　积分 +'+tally.battle,elite?'精英掉落　五选二':'抽取战利品　五选一',fiveCards(elite),elite?2:1,afterDraft,15)
  effects.result()
 }
 function afterDraft(note){
@@ -68,7 +67,7 @@ function chapterSummary(){
  const note=victoryNote
  if(chapter===1){chapterGate(note);return}
  runScreen('won','第二章终幕 · 潮声归来',(ending?'记忆锁已解除。雨港全城恢复了信号。':'你带妹妹浮上海面。深处还有一座沉睡的城，等待下一次潜航。')+'<br>'+note+'。继续将保留卡组与余额，回满生命，敌人生命 +18、攻击 +2。')
- choices(action('全新开局',()=>newGame(slot)),action('进入下一周目',()=>{cycle++;hp=vitality();closeBox();beginCity()},false,'primary'))
+ choices(action('全新开局（不结算晶核）',()=>newGame(slot)),action('进入下一周目',()=>{cycle++;hp=vitality();closeBox();beginCity()},false,'primary'))
 }
 function heal(n){hp=Math.min(vitality(),hp+n)}
 function randomEvent(note,id=events.pop()){
@@ -82,10 +81,10 @@ function randomEvent(note,id=events.pop()){
  ]
  const [title,text,...options]=table[id]
  runScreen('event','随机事件　/　'+title,note+'<br>'+text)
- choices(...options.map(([label,fn,blocked])=>action(label,()=>{const result=fn();openMap(typeof result==='string'?result:label)},blocked)),action('略过事件',()=>openMap('已略过事件')))
+ choices(...options.filter(([label])=>unlocked('crew')||!label.includes('招募')).map(([label,fn,blocked])=>action(label,()=>{const result=fn();openMap(typeof result==='string'?result:label)},blocked)),action('略过事件',()=>openMap('已略过事件')))
 }
 function openShop(note){
- stock=sample(pool,3).map(n=>({n,price:[25,30,40,45][grade[n]],sold:false}))
+ stock=sample(pool.filter(availableCard),3).map(n=>({n,price:[25,30,40,45][grade[n]],sold:false}))
  packs=[{name:'街市包',price:40,ids:pool,count:5,take:5},{name:'霓虹包',price:75,ids:pool,count:5,take:5}]
  removed=false;receipt=note;shop()
 }

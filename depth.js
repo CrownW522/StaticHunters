@@ -9,6 +9,7 @@ const supportBonus={3:35,8:30,18:45,19:65,20:50,21:60,22:75,23:40}
 function bonus(id){return (100+supportBonus[id]+10*((crew[id]||1)-1))/100}
 function supportText(id){return cards[id][3].split('×')[0]+'×'+bonus(id).toFixed(2)}
 function recruit(id){
+ if(!unlocked('crew'))return '支援尚未开放'
  if(crew[id]>=starLimit){credits+=15;return cards[id][0]+' 满星 · +₵15'}
  crew[id]=(crew[id]||0)+1
  if(squad.length<2&&crew[id]===1)squad.push(id)
@@ -193,5 +194,5 @@ function deepEvents(){
 }
 function deepStory(){
  runScreen('story','鲸歌档案','「如果我忘了你，就把这首歌唱给我听。」<br>一万份记忆正跟着歌声起伏。')
- choices(action('向全城广播 · 招募岚',()=>{ending=true;openMap(recruit(23))}),action('保存私人录音 · 治疗 16',()=>{heal(16);openMap('修复完成，准备迎战弥音。')}))
+ choices(action(unlocked('crew')?'向全城广播 · 招募岚':'向全城广播 · 获取双枪齐射',()=>{ending=true;openMap(unlocked('crew')?recruit(23):obtain(12,deck))}),action('保存私人录音 · 治疗 16',()=>{heal(16);openMap('修复完成，准备迎战弥音。')}))
 }

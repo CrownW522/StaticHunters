@@ -8,7 +8,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
   const snap=async name=>{if(process.env.ROUTE_SHOTS)await p.screenshot({path:'build/'+name+'.png'})}
   await p.addInitScript(()=>addEventListener('DOMContentLoaded',()=>{prefs.auto=false})) // manual controls
   await p.goto(require('url').pathToFileURL(process.cwd()+'/dist/index.html').href)
-  await ev(()=>{prefs.reduced=true;prefs.volume=prefs.music=0;applyPrefs();newGame(1);$('skipTraining').click();$('confirmHero').click()})
+  await p.evaluate(()=>{slotTraining=data=>data?.training||{level:finalLesson,deaths:finalLesson,seen:true};})
+  await ev(()=>{prefs.reduced=true;prefs.volume=prefs.music=0;applyPrefs();newGame(1);$('confirmHero').click()})
   assert(await ev(()=>hp===46&&vitality()===46))
   await ev(()=>{
    closeBox();trail=['roof','radio','rest','metro'];loadout=[0,1];credits=125;tally.total=1675;hp=29;kit.parts=3
@@ -27,7 +28,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
   await snap('railKoi')
   assert(await ev(()=>document.querySelector('.dangerHP [role=meter]').getAttribute('aria-valuenow')==='10'))
   await ev(()=>{cycle=0;hp=41;heroId=0;credits=125;tally.total=1675;travel();endTurn()})
-  assert(await ev(()=>round===2&&ap>=3&&charged(2)&&bufferRate()===0&&intent()===12))
+  assert(await ev(()=>round===2&&ap>=3&&charged(2)&&bufferRate()===0&&intent()===14))
   await snap('redDuel')
   await ev(()=>{ap=0;endTurn()})
   assert(await ev(()=>round===3&&ap===2))

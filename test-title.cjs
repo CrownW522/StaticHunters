@@ -17,13 +17,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
   const snap=name=>process.env.TITLE_SHOTS?p.screenshot({path:'build/'+name+'.png'}):null
   assert.equal(await p.title(),'Static Hunters · 信标猎手')
   await p.waitForSelector('#newGame')
-  await p.waitForSelector('.hunter img')
-  await p.evaluate(()=>Promise.all([...document.querySelectorAll('.hunter img')].map(img=>img.decode())))
-  assert.deepEqual(await p.locator('.hunter').evaluateAll(nodes=>nodes.map(n=>n.dataset.name)),await p.evaluate(()=>[3,18,19,21,null,23,8,22,20].map(n=>n===null?'零号':cards[n][0])))
+  assert(await p.evaluate(()=>getComputedStyle(document.querySelector('.titleScene')).backgroundImage.includes('evening.png')))
   await snap('titleNew')
-  await p.hover('[data-key="zero"] span')
-  assert((await p.evaluate(()=>getComputedStyle(document.querySelector('[data-key="zero"]'),'::after').content)).includes('零号'))
-  await p.mouse.move(0,0)
   const key=k=>p.keyboard.press(k)
   for(const [k,name] of [['Home','开始新游戏'],['ArrowDown','卡牌收藏'],['ArrowRight','积分榜'],['ArrowDown','游戏设置'],['ArrowLeft','存档管理'],['ArrowDown','操作指南'],['End','退出游戏']]){
    await key(k)
@@ -46,11 +41,6 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
    await p.setViewportSize({width,height})
    await snap('title'+width)
    assert(await p.evaluate(()=>{
-    const faces=[...document.querySelectorAll('.hunter')].map(person=>{
-     const r=person.querySelector('img').getBoundingClientRect()
-     return {x:person.getBoundingClientRect().left,y:r.y+r.height*.1,feet:r.bottom}
-    })
-    if(faces.some(({x,y,feet})=>y<0||x<=0||x>=innerWidth||feet>innerHeight*.93))return false
     const last=document.querySelector('#lastRun').getBoundingClientRect()
     return last.bottom<document.querySelector('.titleStrip').getBoundingClientRect().top&&
      [...document.querySelectorAll('.titleScreen button,.titleScreen h1')].every(el=>{

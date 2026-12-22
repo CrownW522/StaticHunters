@@ -81,7 +81,7 @@ function burstPreview(strikes){
 // this slot consumes the guarantee even when an elite grants a second pick.
 function applyFloor(id,floor,earned=false){
  if(!floor||grade[id]>=floor)return id
- const pool=groups[floor].filter(n=>unlocked('crew')||!isCrew(n)&&n!==28)
+ const pool=groups[floor].filter(availableCard)
  const linked=earned?pool.filter(n=>partnerFor(n)!==undefined):[]
  const options=linked.length?linked:pool
  return options[Math.floor(Math.random()*options.length)]

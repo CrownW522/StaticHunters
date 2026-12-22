@@ -24,3 +24,6 @@ body[data-hero="1"],.koi,.identity[data-hero="1"]{--player:url(pixel/hero1-0.png
 #heroActions button{padding:10px 34px}
 @media(max-height:720px){#systemBox.heroSelect{padding:2vh 4vw}.identity .portrait{height:30vh}#heroActions{margin:1vh}}
 body.preparing main> :not(dialog):not(#arena),body.preparing #arena> :not(#city):not(#rain){visibility:hidden}
+.identity:disabled .portrait img{filter:grayscale(.88) brightness(.64)}
+#roster .identity:disabled{opacity:.82;cursor:not-allowed}
+#roster .identity:disabled .portrait small{background:#201b32;color:#ffd48a}

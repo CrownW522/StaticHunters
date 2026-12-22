@@ -38,6 +38,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
     await p.screenshot({path:'build/dialogue-'+name+'.png'})
    }
    await p.goto(require('url').pathToFileURL(process.cwd()+'/dist/index.html').href)
+  await p.evaluate(()=>{slotTraining=data=>data?.training||{level:finalLesson,deaths:finalLesson,seen:true};})
    await ev(()=>{prefs.reduced=true;prefs.volume=prefs.music=0;applyPrefs()})
    await click('#newGame');await click('.identity[data-hero="'+hero+'"]');await click('#confirmHero')
    assert.equal(await ev(()=>phase),'prologue')

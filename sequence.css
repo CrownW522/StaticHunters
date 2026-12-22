@@ -34,22 +34,7 @@ body.lowMotion #decode .foil:after{animation:none}
  width:100%;max-width:none;height:100%;max-height:none;border:0;box-shadow:none;background:#080d23;
  --rail:min(29.7vw,52vh);--cyan:#82f5ff;--indent:3.5vw
 }
-.titleScene{position:absolute;inset:0;z-index:-2;pointer-events:none;background:#0d1234 url(pixel/sequence/rooftop.png) center/100% 100% no-repeat}
-.rooftopCast{position:absolute;inset:0;isolation:isolate;--unit:min(1vh,.616vw)}
-.hunter{position:absolute;left:var(--x);width:0;height:calc(var(--scale)*var(--unit));bottom:calc(100% - var(--floor))}
-.hunter img{position:absolute;display:block;left:0;top:0;max-width:none;width:auto;height:100%;transform:translateX(calc(-1 * var(--anchor)));filter:drop-shadow(0 .3vh .28vh #0b03145c)}
-.hunter:before,.hunter:after{content:"";position:absolute;z-index:-1;bottom:-1.5%;height:5%;width:calc(var(--scale)*var(--unit)*.51);transform:translateX(-50%);background:radial-gradient(ellipse,#070415 2%,#090620bd 38%,transparent 71%)}
-.hunter:after{height:9%;bottom:-5%;transform:skewX(62deg) translateX(-40%);opacity:.57}
-.hunter:not([data-key=zero],[data-key=ran]) img{filter:brightness(.88) saturate(.88) drop-shadow(0 .3vh .28vh #0b03148c)}
-.hunter[data-key=zero] img{filter:drop-shadow(-.14vh .12vh .35vh #ff9a6338) drop-shadow(.42vh 0 .3vh #03021aad)}
-.hunter span{position:absolute;left:0;top:0;width:calc(var(--scale)*var(--unit)*.165);height:62%;transform:translateX(-50%);pointer-events:auto;color:transparent;user-select:none;font-size:0}
-.hunter span:hover{z-index:1}
-.hunter:hover img{filter:brightness(1.09) drop-shadow(0 0 .5vh #ffb66588)}
-.hunter:hover:after{content:attr(data-name);z-index:2;top:0;bottom:auto;left:0;height:auto;width:max-content;transform:translate(-50%,-110%);font-size:clamp(12px,1.7vh,22px);color:#f5f5ff;background:#090d25ed;border-bottom:2px solid #61efff;padding:.32em .75em;opacity:1}
-.hunter[data-key=zero]:before{transform:translateX(-58%)}
-.hunter[data-key=ran]:before{transform:translateX(-56%)}
-.hunter[data-key=zero] i{position:absolute;top:16%;left:calc(.068 * var(--scale)*var(--unit));height:15%;aspect-ratio:1;border-radius:100%;background:radial-gradient(#a5ffff90,#19edff40 32%,transparent 69%);mix-blend-mode:screen;animation:cardPulse 3s ease-in-out infinite}
-@keyframes cardPulse{50%{opacity:.3;transform:scale(.76)}}
+.titleScene{position:absolute;inset:0;z-index:-2;pointer-events:none;background:#0d1234 url(pixel/sequence/evening.png) 78% center/cover no-repeat}
 #evening{position:absolute;inset:0;display:block;width:100%;height:100%;image-rendering:pixelated}
 .titleScreen:before{content:'';position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(90deg,#04051cef,#080824ab 22%,transparent 39%),linear-gradient(transparent 80%,#05091d88)}
 .titleBody{display:flex;flex-direction:column;justify-content:center;align-items:center;margin-left:var(--indent);width:var(--rail);height:94vh}
@@ -104,4 +89,4 @@ body.lowMotion #decode .foil:after{animation:none}
  #titleActions button{padding-inline:1.04em .76em;gap:.3em;font-size:clamp(12px,1.33vw,20px)}
 }
 @media(max-width:1150px){#titleActions button small{font-size:.76em}#titleActions button svg{width:1.1em;height:1.1em}}
-@media(prefers-reduced-motion:reduce){.titleBody h1:after,.hunter i{animation:none}}
+@media(prefers-reduced-motion:reduce){.titleBody h1:after{animation:none}}
